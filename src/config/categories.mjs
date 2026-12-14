@@ -7,6 +7,14 @@ export const categories = {
     hidden: false,
   },
 
+  "c-toolchain": {
+    slug: "c-toolchain",
+    name: "C Toolchain",
+    description:
+      "Setting up and driving a C toolchain: Visual Studio projects, build and debug shortcuts, the compile and link pipeline, and what the IDE is hiding from you.",
+    hidden: false,
+  },
+
   // Archived category. The only article under it is a Next.js experiment
   // note that does not belong to the current C/C++ direction. The entry
   // stays in the table because the schema validates the category of every
