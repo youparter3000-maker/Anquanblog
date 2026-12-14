@@ -167,7 +167,7 @@ function validate(data, body) {
     problems.push("corrections must be a list when present.");
   }
   if (!body.trim()) problems.push("Article body is empty.");
-  if (body.length < 500) {
+  if (body.length < 200) {
     problems.push(`Article body is only ${body.length} characters. That looks too short for a published article.`);
   }
   return problems;
