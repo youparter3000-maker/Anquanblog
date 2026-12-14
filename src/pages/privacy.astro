@@ -1,0 +1,43 @@
+---
+import Base from "../layouts/Base.astro";
+import { titled } from "../lib/paths.mjs";
+import { SITE_NAME } from "../lib/url-policy.mjs";
+
+const title = titled("Privacy Policy");
+const description = "How this site is hosted, how advertising may use cookies, and where to manage your choices.";
+---
+
+<Base title={title} description={description} pathname="/privacy/">
+  <article class="content">
+    <h1>Privacy Policy</h1>
+    <p>{SITE_NAME} publishes articles and an RSS feed that anyone can read without creating an account.</p>
+
+    <h2>Site delivery</h2>
+    <p>
+      Cloudflare Pages hosts this site. When you request a page, Cloudflare may process technical information
+      such as your IP address, browser details, and the requested URL to deliver the site and protect it from
+      abuse. See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s privacy policy</a>.
+    </p>
+
+    <h2>Advertising and cookies</h2>
+    <p>
+      When Google AdSense is enabled, Google and its advertising partners may use cookies or similar
+      technologies to serve and measure ads. Personalized ads may be based on your previous visits to
+      this or other websites. See
+      <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from sites that use its services</a>.
+    </p>
+    <p>
+      When advertising choices are available on the site, you can use them to accept, reject, or change
+      your choices. The site saves your choice in your browser’s local storage. You can also manage
+      personalized Google ads in <a href="https://myadcenter.google.com/">My Ad Center</a> and manage cookies
+      in your browser settings. Other websites you visit through links on this site have their own privacy policies.
+    </p>
+
+    <h2>Questions</h2>
+    <p>
+      You can ask general questions about this policy through the
+      <a href="https://github.com/youparter3000-maker/Anquanblog/issues">site’s GitHub issue tracker</a>.
+      Issues are public, so leave personal information out of your message.
+    </p>
+  </article>
+</Base>

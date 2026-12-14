@@ -4,8 +4,7 @@ import { SITE_NAME, absoluteUrl } from "../lib/url-policy.mjs";
 import { indexingPolicy } from "../lib/indexing-policy.mjs";
 import { categoryPath } from "../lib/paths.mjs";
 import { categories } from "../config/categories.mjs";
-import { adsConfig } from "../config/ads.mjs";
-import AdSlot from "../components/AdSlot.astro";
+import { adsConfig, adsLive } from "../config/ads.mjs";
 
 interface Props {
   title: string;
@@ -13,10 +12,7 @@ interface Props {
   pathname: string;
   ogType?: string;
   jsonLd?: Record<string, unknown> | null;
-  // Which layout the page wants.
-  //   "single"  — prose only, no rails (about, corrections, 404, list pages)
-  //   "article" — centre column plus left/right ad rails when ads are on
-  layout?: "single" | "article";
+  hasAdSlot?: boolean;
 }
 
 const {
@@ -25,21 +21,13 @@ const {
   pathname,
   ogType = "website",
   jsonLd = null,
-  layout = "single",
+  hasAdSlot = false,
 } = Astro.props;
 const canonical = absoluteUrl(pathname);
 const policy = indexingPolicy();
 const json = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : "";
 
-// Rails only exist when the page opted in AND ads are enabled. With ads off,
-// the article layout degrades to the same centred single column as before.
-const rails = layout === "article" && adsConfig.enabled;
-const frameClass = rails ? "page-frame page-frame--railed" : "page-frame";
-
-// The ad network is only wired up once a publisher id exists. Until then no
-// network script tag is emitted and the build makes no external requests.
-const adsLive = adsConfig.enabled && Boolean(adsConfig.publisherId);
-const adsManifest = adsLive
+const adsManifest = hasAdSlot && adsLive
   ? {
       client: adsConfig.publisherId,
       script: `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsConfig.publisherId}`,
@@ -89,7 +77,7 @@ function navCurrent(href: string) {
       )
     }
   </head>
-  <body class={rails ? "has-rails" : undefined}>
+  <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <a class="brand" href="/">{SITE_NAME}</a>
@@ -113,29 +101,16 @@ function navCurrent(href: string) {
         </ul>
       </nav>
     </header>
-    <div class={frameClass}>
-      {
-        rails && (
-          <div class="rail rail--left">
-            <AdSlot id="rail-left" />
-          </div>
-        )
-      }
+    <div class="page-frame">
       <main id="main" tabindex="-1" class="wrap">
         <slot />
       </main>
-      {
-        rails && (
-          <div class="rail rail--right">
-            <AdSlot id="rail-right" />
-          </div>
-        )
-      }
     </div>
     <footer class="site-footer">
       <p class="footer-links">
         <a href="/about/">About</a>
         <a href="/corrections/">Corrections</a>
+        <a href="/privacy/" aria-current={navCurrent("/privacy/")}>Privacy Policy</a>
         <a href="/rss.xml">RSS</a>
       </p>
       {

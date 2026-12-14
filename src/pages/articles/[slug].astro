@@ -29,7 +29,7 @@ const title = titled(data.title);
 const pathname = articlePath(data.slug);
 ---
 
-<Base title={title} description={data.description} pathname={pathname} ogType="article" layout="article" jsonLd={articleGraph({ article: data, author, category })}>
+<Base title={title} description={data.description} pathname={pathname} ogType="article" hasAdSlot jsonLd={articleGraph({ article: data, author, category })}>
   <p class="crumb">
     <a href="/">Home</a> / <a href={categoryPath(category.slug)}>{category.name}</a> / <span>{data.title}</span>
   </p>
@@ -45,8 +45,7 @@ const pathname = articlePath(data.slug);
       {data.editorialVersion}
     </p>
     <p class="lede">{data.description}</p>
-    <AdSlot id="inline-mobile-leaderboard" />
-    <AdSlot id="article-after-lede" />
+    <AdSlot />
     <Content />
     {data.experiment && (
       <details class="experiment-record">

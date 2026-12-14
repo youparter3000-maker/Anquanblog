@@ -1,14 +1,13 @@
 // Ad network adapter.
 //
 // This file is inert until the build sets its values. With the default
-// configuration (ADS_ENABLED unset, publisherId null, network "none") no slot
-// element exists in the DOM and this script is never referenced.
+// configuration (ADS_ENABLED unset) no slot element exists in the DOM and
+// this script is never referenced.
 //
 // When a real AdSense account is approved:
-//   1. Put the publisher id in src/config/ads.mjs.
-//   2. Put the same id in public/ads.txt.
-//   3. Rebuild. AdSlot renders a <div class="ad-slot" data-ad-client data-ad-slot>
-//      and this script wires each one to AdSense after consent.
+//   1. Configure the publisher and display-unit IDs in src/config/ads.mjs.
+//   2. Publish the ads.txt record supplied by AdSense.
+//   3. Finish the consent setup in docs/ads.md before enabling live ads.
 //
 // The adapter never fetches a network script before consent. It reads
 // window.PFNConsent, which owns the granted/rejected state.
