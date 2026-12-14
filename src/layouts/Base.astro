@@ -46,7 +46,7 @@ const adsManifest = adsLive
     }
   : null;
 
-const categoryLinks = Object.values(categories);
+const categoryLinks = Object.values(categories).filter((category) => !category.hidden);
 const here = Astro.url.pathname;
 
 function navCurrent(href: string) {

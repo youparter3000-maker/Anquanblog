@@ -4,8 +4,8 @@ description: "On Next.js 16.4.5 with the create-next-app Cache Components defaul
 slug: nextjs-app-router-cookies-prerender
 category: app-router
 authorId: editorial-record
-status: published
-review: approved
+status: draft
+review: pending
 editorialVersion: 1
 publishedAt: "2026-11-09T16:05:30.000Z"
 updatedAt: "2026-11-09T16:05:30.000Z"

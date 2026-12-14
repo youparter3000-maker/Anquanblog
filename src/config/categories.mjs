@@ -4,11 +4,19 @@ export const categories = {
     name: "C Basics",
     description:
       "C fundamentals from the bottom up: data representation, integer types and widths, bases and bit patterns, and what the compiler actually emits.",
+    hidden: false,
   },
+
+  // Archived category. The only article under it is a Next.js experiment
+  // note that does not belong to the current C/C++ direction. The entry
+  // stays in the table because the schema validates the category of every
+  // article file, including drafts, but `hidden: true` keeps it out of the
+  // navigation. A category page is still generated for it.
   "app-router": {
     slug: "app-router",
     name: "App Router",
     description:
       "Notes on Next.js App Router production behavior.",
+    hidden: true,
   },
 };
