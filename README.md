@@ -27,17 +27,10 @@ The preview token is created at `~/.local/share/provisional-field-notes/preview.
 
 ## Layout
 
-The article page is a three-track grid when ads are enabled:
-
-```
-| 300px left rail | 40rem article column | 300px right rail |
-```
-
-The centre track is the reading measure. Widening the viewport adds gutter, never
-line length. Below 1200px the rails are hidden and a full-width leaderboard
-takes over; at 1200px and above the leaderboard is hidden and the rails take
-over. With ads off, the page is one centred column and no ad element exists in
-the DOM. See `docs/ads.md`.
+Articles use a centred reading column up to 40rem wide. When enabled, one
+responsive ad slot follows the article summary and scrolls with the text.
+The default build renders the article without an ad element or reserved space.
+See `docs/ads.md`.
 
 ## Daily articles
 
@@ -82,14 +75,7 @@ A production build stays `noindex, nofollow` until all five gates pass:
 
 ## Ads
 
-`publisherId` is `null` and no network is connected. With the default config
-there is no ad element in the DOM and no external request.
-
-When a network account is approved:
-
-1. Set `publisherId` in `src/config/ads.mjs`.
-2. Add `ads.txt` with the same publisher id.
-3. Rebuild with `ADS_ENABLED=true`.
-
-`AdSlot` then renders a real ad unit, and `public/ads.js` fills it only after
-the reader grants optional-script consent. See `docs/ads.md`.
+The Privacy Policy at `/privacy/` describes hosting and how advertising may
+use cookies. The ad network is disconnected by default. For a layout preview,
+build with `ADS_ENABLED=true` and leave the IDs unset.
+See `docs/ads.md` for the steps required before enabling live ads.

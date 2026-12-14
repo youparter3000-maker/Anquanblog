@@ -61,70 +61,9 @@ a:hover { text-decoration-thickness: 2px; }
   margin-inline: auto;
 }
 
-.has-rails .site-header,
-.has-rails .site-footer,
-.page-frame--railed {
-  width: min(72rem, calc(100% - 2rem));
-}
-
-/* ---------------------------------------------------------------
-   Page frame
-   Single column by default. The railed variant is a three-track
-   grid: left ad rail | article column | right ad rail. Tracks are
-   fixed at 300px and the centre track is the reading measure, so
-   widening the viewport adds gutter, never line length.
-   --------------------------------------------------------------- */
-
-.page-frame {
-  max-width: 100%;
-  min-width: 0;
-}
-
 .wrap {
   min-width: 0;
   max-width: 100%;
-}
-
-.page-frame--railed {
-  display: grid;
-  grid-template-columns: 300px minmax(0, 40rem) 300px;
-  column-gap: 2rem;
-  justify-content: center;
-  align-items: start;
-}
-
-.page-frame--railed > .wrap {
-  min-width: 0;
-}
-
-/* The rails start level with the main column and stick while the
-   article scrolls, so a skyscraper stays visible down the page. */
-.rail {
-  position: sticky;
-  top: 1rem;
-  align-self: start;
-  min-width: 0;
-}
-
-/* Below the three-track breakpoint the rails are hidden and the
-   layout returns to a single centred column. The in-article slot is
-   what stays visible on a narrow screen. */
-@media (max-width: 1199px) {
-  .has-rails .site-header,
-  .has-rails .site-footer,
-  .page-frame--railed {
-    width: min(40rem, calc(100% - 2rem));
-  }
-  .page-frame--railed {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .rail {
-    display: none;
-  }
-  .page-frame--railed > .wrap {
-    width: min(40rem, 100%);
-    margin-inline: auto;
-  }
 }
 
 .site-header { padding: 1.25rem 0 0.5rem; }
@@ -213,40 +152,23 @@ h3 { font-size: 1.15rem; line-height: 1.35; }
 .article-list p { margin: 0.3rem 0; }
 
 .ad-slot {
-  position: static;
-  float: none;
-  clear: both;
-  z-index: auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: min(100%, var(--slot-max));
-  min-height: var(--slot-min-mobile);
+  width: 100%;
+  min-height: 160px;
   margin: 1rem 0;
-  padding: 0.75rem;
-  border: 1px dashed var(--rule);
-  background: transparent;
-  font-family: var(--sans);
-  font-size: 0.9rem;
-  color: var(--muted);
 }
 @media (min-width: 768px) {
-  .ad-slot { min-height: var(--slot-min); }
+  .ad-slot { min-height: 280px; }
 }
 
-/* Rail slots fill their track and take the tall skyscraper height. */
-.ad-slot--left,
-.ad-slot--right {
-  width: 100%;
-  max-width: 100%;
-  margin: 0;
-  min-height: var(--slot-min);
-}
-/* Inline slots sit inside the reading measure. The mobile leaderboard is
-   the exception: on a narrow screen it spans the full column. */
-.ad-slot--inline {
-  margin-inline: 0;
-  width: min(100%, var(--slot-max));
+.ad-slot .adsbygoogle { width: 100%; }
+
+.ad-slot--placeholder {
+  display: grid;
+  place-items: center;
+  padding: 0.75rem;
+  border: 1px dashed var(--rule);
+  font-family: var(--sans);
+  color: var(--muted);
 }
 
 .ad-slot-note {
@@ -255,23 +177,6 @@ h3 { font-size: 1.15rem; line-height: 1.35; }
   letter-spacing: 0.04em;
   text-transform: uppercase;
   text-align: center;
-}
-
-/* The mobile leaderboard only makes sense where the rails are hidden.
-   On wide screens the rails already carry the impressions. */
-@media (min-width: 1200px) {
-  .ad-slot--inline:first-of-type,
-  [data-ad-slot="inline-mobile-leaderboard"] {
-    display: none;
-  }
-}
-
-@media (max-width: 1199px) {
-  [data-ad-slot="inline-mobile-leaderboard"] {
-    width: 100%;
-    max-width: 100%;
-    margin: 0 0 1rem;
-  }
 }
 
 .site-footer {
