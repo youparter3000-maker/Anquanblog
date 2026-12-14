@@ -1,0 +1,16 @@
+---
+import Base from "../layouts/Base.astro";
+import { collectionGraph } from "../lib/schema.mjs";
+import { titled } from "../lib/paths.mjs";
+
+const title = titled("Corrections");
+const description = "Dated notes attached to published articles.";
+---
+
+<Base title={title} description={description} pathname="/corrections/" jsonLd={collectionGraph({ name: "Corrections", description, path: "/corrections/" })}>
+  <h1>Corrections</h1>
+  <div class="content">
+    <p>A correction is a dated note on the article that says what changed. The note on the article is the public record.</p>
+    <p>No corrections are recorded yet. A later edit that changes a finding should say what the earlier run showed and what the new run showed.</p>
+  </div>
+</Base>

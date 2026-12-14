@@ -1,0 +1,158 @@
+---
+import "../styles/global.css";
+import { SITE_NAME, absoluteUrl } from "../lib/url-policy.mjs";
+import { indexingPolicy } from "../lib/indexing-policy.mjs";
+import { categoryPath } from "../lib/paths.mjs";
+import { categories } from "../config/categories.mjs";
+import { adsConfig } from "../config/ads.mjs";
+import AdSlot from "../components/AdSlot.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  pathname: string;
+  ogType?: string;
+  jsonLd?: Record<string, unknown> | null;
+  // Which layout the page wants.
+  //   "single"  — prose only, no rails (about, corrections, 404, list pages)
+  //   "article" — centre column plus left/right ad rails when ads are on
+  layout?: "single" | "article";
+}
+
+const {
+  title,
+  description,
+  pathname,
+  ogType = "website",
+  jsonLd = null,
+  layout = "single",
+} = Astro.props;
+const canonical = absoluteUrl(pathname);
+const policy = indexingPolicy();
+const json = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : "";
+
+// Rails only exist when the page opted in AND ads are enabled. With ads off,
+// the article layout degrades to the same centred single column as before.
+const rails = layout === "article" && adsConfig.enabled;
+const frameClass = rails ? "page-frame page-frame--railed" : "page-frame";
+
+// The ad network is only wired up once a publisher id exists. Until then no
+// network script tag is emitted and the build makes no external requests.
+const adsLive = adsConfig.enabled && Boolean(adsConfig.publisherId);
+const adsManifest = adsLive
+  ? {
+      client: adsConfig.publisherId,
+      script: `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsConfig.publisherId}`,
+    }
+  : null;
+
+const categoryLinks = Object.values(categories);
+const here = Astro.url.pathname;
+
+function navCurrent(href: string) {
+  if (href === "/") return here === "/" ? "page" : undefined;
+  return here === href || here.startsWith(href) ? "page" : undefined;
+}
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={policy.robots} />
+    <meta name="generator" content={Astro.generator} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE_NAME} RSS`} href={absoluteUrl("/rss.xml")} />
+    {json && <script type="application/ld+json" set:html={json} />}
+    {
+      adsManifest && (
+        <script
+          type="application/json"
+          id="ad-config"
+          data-ad-config="1"
+          data-ad-client={adsManifest.client}
+          data-ad-script={adsManifest.script}
+          set:html="{}"
+        />
+      )
+    }
+  </head>
+  <body class={rails ? "has-rails" : undefined}>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="/">{SITE_NAME}</a>
+      <p class="tagline">English technical notes.</p>
+      <nav class="primary-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="/" aria-current={navCurrent("/")}>Home</a></li>
+          <li><a href="/articles/" aria-current={navCurrent("/articles/")}>Articles</a></li>
+          {
+            categoryLinks.map((category) => (
+              <li>
+                <a href={categoryPath(category.slug)} aria-current={navCurrent(categoryPath(category.slug))}>
+                  {category.name}
+                </a>
+              </li>
+            ))
+          }
+          <li><a href="/about/" aria-current={navCurrent("/about/")}>About</a></li>
+          <li><a href="/corrections/" aria-current={navCurrent("/corrections/")}>Corrections</a></li>
+          <li><a href="/rss.xml" aria-current={navCurrent("/rss.xml")}>RSS</a></li>
+        </ul>
+      </nav>
+    </header>
+    <div class={frameClass}>
+      {
+        rails && (
+          <div class="rail rail--left">
+            <AdSlot id="rail-left" />
+          </div>
+        )
+      }
+      <main id="main" tabindex="-1" class="wrap">
+        <slot />
+      </main>
+      {
+        rails && (
+          <div class="rail rail--right">
+            <AdSlot id="rail-right" />
+          </div>
+        )
+      }
+    </div>
+    <footer class="site-footer">
+      <p class="footer-links">
+        <a href="/about/">About</a>
+        <a href="/corrections/">Corrections</a>
+        <a href="/rss.xml">RSS</a>
+      </p>
+      {
+        adsLive && (
+          <>
+            <p>Optional advertising scripts stay off until you allow them.</p>
+            <p data-consent-state>not chosen</p>
+            <div class="consent-actions">
+              <button type="button" data-consent="reject">Reject optional scripts</button>
+              <button type="button" data-consent="grant">Allow optional scripts</button>
+              <button type="button" data-consent="revoke">Revoke optional scripts</button>
+            </div>
+          </>
+        )
+      }
+    </footer>
+    {adsLive && <script src="/consent.js" defer />}
+    {adsManifest && <script src="/ads.js" defer />}
+  </body>
+</html>

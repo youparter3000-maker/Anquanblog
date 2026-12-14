@@ -1,0 +1,72 @@
+[
+  {
+    "path": ".next/server/app/_global-error.html",
+    "bytes": 9433,
+    "sha256": "a69952ec8e26da577116bfb83ede8fac7b34eb3c64c870022afec63b31745736",
+    "containsPrerenderedMarker": false,
+    "containsCookieShellMarker": false,
+    "containsThemeNone": false,
+    "containsThemeLab": false,
+    "containsThemeLoading": false
+  },
+  {
+    "path": ".next/server/app/_not-found.html",
+    "bytes": 7922,
+    "sha256": "14584c75178f76c962036fa1b750edb8e0c92fa0d66e132367fb516b4903a4dd",
+    "containsPrerenderedMarker": false,
+    "containsCookieShellMarker": false,
+    "containsThemeNone": false,
+    "containsThemeLab": false,
+    "containsThemeLoading": false
+  },
+  {
+    "path": ".next/server/app/index.html",
+    "bytes": 5595,
+    "sha256": "65afdf3220eabc7ca3b9f612eab85dc45c7f0cfbecc6f5b217b44034f4163a87",
+    "containsPrerenderedMarker": false,
+    "containsCookieShellMarker": false,
+    "containsThemeNone": false,
+    "containsThemeLab": false,
+    "containsThemeLoading": false
+  },
+  {
+    "path": ".next/server/app/prerendered.html",
+    "bytes": 6177,
+    "sha256": "8d3ed8d7b34743f58ed0ccd1f450660193530d037fe84eb824df32ae216c945a",
+    "containsPrerenderedMarker": true,
+    "containsCookieShellMarker": false,
+    "containsThemeNone": false,
+    "containsThemeLab": false,
+    "containsThemeLoading": false
+  },
+  {
+    "path": ".next/server/app/reads-cookies.html",
+    "bytes": 1235,
+    "sha256": "98dd66fc7b0763117c6838bb3c685de77bf3bf7ce27ece5fd6bd48da72188efa",
+    "containsPrerenderedMarker": false,
+    "containsCookieShellMarker": true,
+    "containsThemeNone": false,
+    "containsThemeLab": false,
+    "containsThemeLoading": true
+  },
+  {
+    "path": ".next/server/pages/404.html",
+    "bytes": 7922,
+    "sha256": "14584c75178f76c962036fa1b750edb8e0c92fa0d66e132367fb516b4903a4dd",
+    "containsPrerenderedMarker": false,
+    "containsCookieShellMarker": false,
+    "containsThemeNone": false,
+    "containsThemeLab": false,
+    "containsThemeLoading": false
+  },
+  {
+    "path": ".next/server/pages/500.html",
+    "bytes": 9433,
+    "sha256": "a69952ec8e26da577116bfb83ede8fac7b34eb3c64c870022afec63b31745736",
+    "containsPrerenderedMarker": false,
+    "containsCookieShellMarker": false,
+    "containsThemeNone": false,
+    "containsThemeLab": false,
+    "containsThemeLoading": false
+  }
+]

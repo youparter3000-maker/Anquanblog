@@ -1,0 +1,47 @@
+---
+import { adsConfig } from "../config/ads.mjs";
+import { adPlacement } from "../lib/lookups";
+
+const { id } = Astro.props as { id: string };
+const placement = adPlacement(id);
+
+// `side` puts the slot in a named grid column: rail-left, rail-right, inline.
+const side = placement?.side ?? "inline";
+const style = placement
+  ? `--slot-min:${placement.desktopMinPx}px;--slot-min-mobile:${placement.mobileMinPx}px;--slot-max:${placement.maxWidthPx}px`
+  : undefined;
+
+// A slot is only live once a publisher id exists. Without one, the box is an
+// inert placeholder: visible to the operator, loads nothing, and is not a
+// network request.
+const live = adsConfig.enabled && Boolean(adsConfig.publisherId);
+const adUnitId = (placement as { adUnitId?: string } | undefined)?.adUnitId ?? "";
+---
+
+{
+  adsConfig.enabled && placement && (
+    <aside
+      class:list={["ad-slot", `ad-slot--${side}`]}
+      data-ad-slot={id}
+      data-ad-side={side}
+      style={style}
+      aria-label="Advertisement"
+    >
+      {live ? (
+        <>
+          {/* Reserved space only. The network fills it after consent. */}
+          <ins
+            class="adsbygoogle"
+            style="display:block"
+            data-ad-client={adsConfig.publisherId}
+            data-ad-slot={adUnitId}
+            data-ad-format="auto"
+            data-full-width-responsive="true"
+          />
+        </>
+      ) : (
+        <p class="ad-slot-note">Ad space</p>
+      )}
+    </aside>
+  )
+}

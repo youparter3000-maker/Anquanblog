@@ -1,0 +1,14 @@
+{
+  "node": "v22.23.4",
+  "platform": "linux",
+  "arch": "x64",
+  "next": "16.4.5",
+  "react": "19.3.0",
+  "command": "node run-experiment.mjs",
+  "cwd": "/workspace/experiments/app-router-rendering",
+  "cacheComponents": true,
+  "partialPrefetching": true,
+  "configSource": "cacheComponents and partialPrefetching are the create-next-app 16.4.5 defaults. turbopack.root is set to this fixture directory so the parent publication lockfile is not selected as the workspace root.",
+  "layoutDeviation": "app/layout.tsx does not import next/font/google, so this build does not contact Google Fonts. Route files under test are the fixture copies.",
+  "startedAt": "2026-11-09T16:05:21.857Z"
+}

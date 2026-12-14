@@ -1,0 +1,23 @@
+# Normalize line endings so the Cloudflare (Linux) build sees the same bytes
+# as a local checkout. Without this, Windows CRLF can leak into shell scripts
+# and cause "bad interpreter" failures at build time.
+* text=auto eol=lf
+
+# Binary assets must never be normalized.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.pdf binary
+*.zip binary
+
+# Windows-only scripts keep CRLF if any are ever added.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf

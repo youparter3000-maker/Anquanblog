@@ -1,0 +1,39 @@
+---
+import { formatUtc } from "../lib/dates.mjs";
+import { authorById, categoryBySlug } from "../lib/lookups";
+import { articlePath, authorPath, categoryPath } from "../lib/paths.mjs";
+
+interface Row {
+  data: {
+    slug: string;
+    title: string;
+    description: string;
+    category: string;
+    authorId: string;
+    publishedAt: string;
+  };
+}
+const { articles } = Astro.props as { articles: Row[] };
+---
+
+{
+  articles.length === 0 ? (
+    <p>No published articles yet.</p>
+  ) : (
+    <ol class="article-list">
+      {articles.map((article) => (
+        <li>
+          <a href={articlePath(article.data.slug)}>{article.data.title}</a>
+          <p>{article.data.description}</p>
+          <p class="meta">
+            <a href={authorPath(article.data.authorId)}>{authorById(article.data.authorId).name}</a>
+            {" · "}
+            <a href={categoryPath(article.data.category)}>{categoryBySlug(article.data.category).name}</a>
+            {" · "}
+            <time datetime={article.data.publishedAt}>{formatUtc(article.data.publishedAt)}</time>
+          </p>
+        </li>
+      ))}
+    </ol>
+  )
+}

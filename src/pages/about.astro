@@ -1,0 +1,23 @@
+---
+import Base from "../layouts/Base.astro";
+import { collectionGraph } from "../lib/schema.mjs";
+import { titled } from "../lib/paths.mjs";
+
+const title = titled("About");
+const description = "What this publication covers, and how an article records a correction.";
+---
+
+<Base title={title} description={description} pathname="/about/" jsonLd={collectionGraph({ name: "About", description, path: "/about/" })}>
+  <h1>About</h1>
+  <div class="content">
+    <p>
+      Provisional Field Notes publishes English technical notes. The current subject is production behavior in the Next.js App Router.
+    </p>
+    <p>
+      An article names the versions it ran and the output it recorded. The byline links to the record that published it. Dates on the article are publication dates.
+    </p>
+    <p>
+      When a later edit changes a finding, the article keeps a dated <a href="/corrections/">correction</a> that says what changed.
+    </p>
+  </div>
+</Base>

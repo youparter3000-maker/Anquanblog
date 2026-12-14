@@ -1,0 +1,20 @@
+---
+import Base from "../layouts/Base.astro";
+import { titled } from "../lib/paths.mjs";
+
+const title = titled("Page not found");
+const description = "That URL is not a page in this build.";
+---
+
+<Base title={title} description={description} pathname="/404/">
+  <h1>Page not found</h1>
+  <div class="measure">
+    <p>That URL is not a page in this build. The preview server returns HTTP 404 for unknown URLs. A 200 response with this text would be a soft 404, and this site does not do that.</p>
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/articles/">Articles</a></li>
+      <li><a href="/category/app-router/">App Router</a></li>
+      <li><a href="/about/">About</a></li>
+    </ul>
+  </div>
+</Base>

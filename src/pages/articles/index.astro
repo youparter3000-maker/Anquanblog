@@ -1,0 +1,23 @@
+---
+import Base from "../../layouts/Base.astro";
+import ArticleList from "../../components/ArticleList.astro";
+import Pager from "../../components/Pager.astro";
+import { getPublicArticles } from "../../lib/articles";
+import { articlesIndexPath, listDescription, titled } from "../../lib/paths.mjs";
+import { pageItems, pageCountFor, pageSize } from "../../lib/pagination.mjs";
+import { collectionGraph } from "../../lib/schema.mjs";
+
+const articles = await getPublicArticles();
+const size = pageSize();
+const page = 1;
+const pageCount = pageCountFor(articles.length, size);
+const title = titled("Articles");
+const description = listDescription("Every published article, newest first.", page, pageCount);
+---
+
+<Base title={title} description={description} pathname={articlesIndexPath(1)} jsonLd={collectionGraph({ name: "Articles", description, path: articlesIndexPath(1) })}>
+  <h1>Articles</h1>
+  <p class="lede">{description}</p>
+  <ArticleList articles={pageItems(articles, page, size)} />
+  <Pager page={page} pageCount={pageCount} hrefFor={articlesIndexPath} />
+</Base>

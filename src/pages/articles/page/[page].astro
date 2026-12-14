@@ -1,0 +1,33 @@
+---
+import Base from "../../../layouts/Base.astro";
+import ArticleList from "../../../components/ArticleList.astro";
+import Pager from "../../../components/Pager.astro";
+import { getPublicArticles } from "../../../lib/articles";
+import { articlesIndexPath, listDescription, titled } from "../../../lib/paths.mjs";
+import { extraPageNumbers, pageCountFor, pageItems, pageSize } from "../../../lib/pagination.mjs";
+import { collectionGraph } from "../../../lib/schema.mjs";
+
+export async function getStaticPaths() {
+  const articles = await getPublicArticles();
+  const size = pageSize();
+  return extraPageNumbers(articles.length, size).map((page) => ({
+    params: { page: String(page) },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props;
+const articles = await getPublicArticles();
+const size = pageSize();
+const pageCount = pageCountFor(articles.length, size);
+const title = titled("Articles", page);
+const description = listDescription("Every published article, newest first.", page, pageCount);
+const pathname = articlesIndexPath(page);
+---
+
+<Base title={title} description={description} pathname={pathname} jsonLd={collectionGraph({ name: title, description, path: pathname })}>
+  <h1>Articles, page {page}</h1>
+  <p class="lede">{description}</p>
+  <ArticleList articles={pageItems(articles, page, size)} />
+  <Pager page={page} pageCount={pageCount} hrefFor={articlesIndexPath} />
+</Base>

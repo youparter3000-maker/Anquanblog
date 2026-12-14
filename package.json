@@ -1,0 +1,31 @@
+{
+  "name": "provisional-field-notes",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "build": "astro build",
+    "typecheck": "astro check",
+    "preview:server": "node scripts/preview-server.mjs",
+    "publish:release": "node scripts/publish-release.mjs --build",
+    "restore:release": "node scripts/restore-release.mjs",
+    "unblock": "node scripts/production-unblock.mjs",
+    "test:acceptance": "node scripts/acceptance.mjs",
+    "intake:article": "node scripts/intake-article.mjs",
+    "experiment": "node experiments/app-router-rendering/run-experiment.mjs"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.3.6",
+    "@astrojs/sitemap": "^3.7.4",
+    "astro": "^7.4.8"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "linkedom": "^0.18.12",
+    "playwright": "^1.49.1",
+    "typescript": "^5.9.3"
+  }
+}

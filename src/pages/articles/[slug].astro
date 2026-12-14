@@ -1,0 +1,83 @@
+---
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import AdSlot from "../../components/AdSlot.astro";
+import ArticleList from "../../components/ArticleList.astro";
+import { getPublicArticles } from "../../lib/articles";
+import { formatUtc } from "../../lib/dates.mjs";
+import { authorById, categoryBySlug } from "../../lib/lookups";
+import { articlePath, authorPath, categoryPath, titled } from "../../lib/paths.mjs";
+import { articleGraph } from "../../lib/schema.mjs";
+
+export async function getStaticPaths() {
+  const articles = await getPublicArticles();
+  return articles.map((article) => ({
+    params: { slug: article.data.slug },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+const { Content } = await render(article);
+const data = article.data;
+const author = authorById(data.authorId);
+const category = categoryBySlug(data.category);
+const related = (await getPublicArticles()).filter(
+  (entry) => entry.data.category === data.category && entry.data.slug !== data.slug,
+);
+const title = titled(data.title);
+const pathname = articlePath(data.slug);
+---
+
+<Base title={title} description={data.description} pathname={pathname} ogType="article" layout="article" jsonLd={articleGraph({ article: data, author, category })}>
+  <p class="crumb">
+    <a href="/">Home</a> / <a href={categoryPath(category.slug)}>{category.name}</a> / <span>{data.title}</span>
+  </p>
+  <article class="measure content">
+    <h1>{data.title}</h1>
+    <p class="byline">
+      <a href={authorPath(author.id)} rel="author">{author.name}</a>
+      {" · Published "}
+      <time datetime={data.publishedAt}>{formatUtc(data.publishedAt)}</time>
+      {" · Updated "}
+      <time datetime={data.updatedAt}>{formatUtc(data.updatedAt)}</time>
+      {" · Editorial version "}
+      {data.editorialVersion}
+    </p>
+    <p class="lede">{data.description}</p>
+    <AdSlot id="inline-mobile-leaderboard" />
+    <AdSlot id="article-after-lede" />
+    <Content />
+    {data.experiment && (
+      <details class="experiment-record">
+        <summary>Experiment record</summary>
+        <p>
+          Status {data.experiment.status}. Run {data.experiment.runId}. Node {data.experiment.node}. Next.js {data.experiment.next}. React {data.experiment.react}.
+        </p>
+        <p>
+          Success-log SHA-256 <code>{data.experiment.logSha256}</code>
+        </p>
+      </details>
+    )}
+    <h2>Sources</h2>
+    <ul>
+      {data.sources.map((source) => (
+        <li>
+          <a href={source.url} rel="noreferrer">{source.title}</a> (accessed {source.accessed})
+        </li>
+      ))}
+    </ul>
+    <h2>Corrections</h2>
+    {data.corrections.length === 0 ? (
+      <p>No corrections recorded.</p>
+    ) : (
+      <ul>
+        {data.corrections.map((item) => (
+          <li>{item.date}: {item.note}</li>
+        ))}
+      </ul>
+    )}
+    <h2>Related articles</h2>
+    {related.length === 0 ? <p>No other published articles in this category yet.</p> : <ArticleList articles={related} />}
+  </article>
+</Base>

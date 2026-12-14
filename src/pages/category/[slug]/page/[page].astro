@@ -1,0 +1,40 @@
+---
+import Base from "../../../../layouts/Base.astro";
+import ArticleList from "../../../../components/ArticleList.astro";
+import Pager from "../../../../components/Pager.astro";
+import { getPublicArticles } from "../../../../lib/articles";
+import { categoryBySlug } from "../../../../lib/lookups";
+import { categoryPath, listDescription, titled } from "../../../../lib/paths.mjs";
+import { extraPageNumbers, pageCountFor, pageItems, pageSize } from "../../../../lib/pagination.mjs";
+import { collectionGraph } from "../../../../lib/schema.mjs";
+
+export async function getStaticPaths() {
+  const articles = await getPublicArticles();
+  const size = pageSize();
+  const slugs = [...new Set(articles.map((article) => article.data.category))];
+  const paths = [];
+  for (const slug of slugs) {
+    const count = articles.filter((article) => article.data.category === slug).length;
+    for (const page of extraPageNumbers(count, size)) {
+      paths.push({ params: { slug, page: String(page) }, props: { slug, page } });
+    }
+  }
+  return paths;
+}
+
+const { slug, page } = Astro.props;
+const category = categoryBySlug(slug);
+const articles = (await getPublicArticles()).filter((article) => article.data.category === slug);
+const size = pageSize();
+const pageCount = pageCountFor(articles.length, size);
+const title = titled(category.name, page);
+const description = listDescription(category.description, page, pageCount);
+const pathname = categoryPath(slug, page);
+---
+
+<Base title={title} description={description} pathname={pathname} jsonLd={collectionGraph({ name: category.name, description, path: pathname })}>
+  <h1>{category.name}, page {page}</h1>
+  <p class="lede measure">{description}</p>
+  <ArticleList articles={pageItems(articles, page, size)} />
+  <Pager page={page} pageCount={pageCount} hrefFor={(n: number) => categoryPath(slug, n)} />
+</Base>

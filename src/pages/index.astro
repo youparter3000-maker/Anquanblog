@@ -1,0 +1,18 @@
+---
+import Base from "../layouts/Base.astro";
+import ArticleList from "../components/ArticleList.astro";
+import { getPublicArticles } from "../lib/articles";
+import { SITE_NAME } from "../lib/url-policy.mjs";
+import { homeGraph } from "../lib/schema.mjs";
+
+const articles = await getPublicArticles();
+const title = SITE_NAME;
+const description = "English notes on production web behavior, starting with the Next.js App Router.";
+---
+
+<Base title={title} description={description} pathname="/" jsonLd={homeGraph(description)}>
+  <h1>Published articles</h1>
+  <p class="lede">{description}</p>
+  <ArticleList articles={articles.slice(0, 10)} />
+  <p><a href="/articles/">All articles</a></p>
+</Base>

@@ -1,0 +1,216 @@
+{
+  "status": "complete",
+  "runId": "20261109T160600Z",
+  "environment": {
+    "node": "v22.23.4",
+    "platform": "linux",
+    "arch": "x64",
+    "next": "16.4.5",
+    "react": "19.3.0",
+    "command": "node run-experiment.mjs",
+    "cwd": "/workspace/experiments/app-router-rendering",
+    "cacheComponents": true,
+    "partialPrefetching": true,
+    "configSource": "cacheComponents and partialPrefetching are the create-next-app 16.4.5 defaults. turbopack.root is set to this fixture directory so the parent publication lockfile is not selected as the workspace root.",
+    "layoutDeviation": "app/layout.tsx does not import next/font/google, so this build does not contact Google Fonts. Route files under test are the fixture copies.",
+    "startedAt": "2026-11-09T16:05:21.857Z"
+  },
+  "finishedAt": "2026-11-09T16:05:30.784Z",
+  "phaseB": {
+    "description": "reads-cookies page calls cookies() in the page component with no Suspense boundary",
+    "exitCode": 1,
+    "log": "results/runs/20261109T160600Z/failed/phase-b-blocking-build.log",
+    "logSha256": "0e3386f502c9129525441501e4053d3a564ac84872fd85ef5e0879ae45d6c3fe",
+    "mentionedCookies": true,
+    "mentionedSuspense": true
+  },
+  "phaseC": {
+    "description": "the cookies() read is inside <Suspense>",
+    "exitCode": 0,
+    "log": "results/runs/20261109T160600Z/success/phase-c-suspense-build.log",
+    "logSha256": "da86c56c588a3a2f7daed67324d53b83ad8c792f4af0ca3db79344bbedfd16d4",
+    "routes": [
+      {
+        "symbol": "○",
+        "path": "/"
+      },
+      {
+        "symbol": "○",
+        "path": "/_not-found"
+      },
+      {
+        "symbol": "○",
+        "path": "/prerendered"
+      },
+      {
+        "symbol": "◐",
+        "path": "/reads-cookies"
+      }
+    ]
+  },
+  "prerenderedHtml": [
+    {
+      "path": ".next/server/app/_global-error.html",
+      "bytes": 9433,
+      "sha256": "a69952ec8e26da577116bfb83ede8fac7b34eb3c64c870022afec63b31745736",
+      "containsPrerenderedMarker": false,
+      "containsCookieShellMarker": false,
+      "containsThemeNone": false,
+      "containsThemeLab": false,
+      "containsThemeLoading": false
+    },
+    {
+      "path": ".next/server/app/_not-found.html",
+      "bytes": 7922,
+      "sha256": "14584c75178f76c962036fa1b750edb8e0c92fa0d66e132367fb516b4903a4dd",
+      "containsPrerenderedMarker": false,
+      "containsCookieShellMarker": false,
+      "containsThemeNone": false,
+      "containsThemeLab": false,
+      "containsThemeLoading": false
+    },
+    {
+      "path": ".next/server/app/index.html",
+      "bytes": 5595,
+      "sha256": "65afdf3220eabc7ca3b9f612eab85dc45c7f0cfbecc6f5b217b44034f4163a87",
+      "containsPrerenderedMarker": false,
+      "containsCookieShellMarker": false,
+      "containsThemeNone": false,
+      "containsThemeLab": false,
+      "containsThemeLoading": false
+    },
+    {
+      "path": ".next/server/app/prerendered.html",
+      "bytes": 6177,
+      "sha256": "8d3ed8d7b34743f58ed0ccd1f450660193530d037fe84eb824df32ae216c945a",
+      "containsPrerenderedMarker": true,
+      "containsCookieShellMarker": false,
+      "containsThemeNone": false,
+      "containsThemeLab": false,
+      "containsThemeLoading": false
+    },
+    {
+      "path": ".next/server/app/reads-cookies.html",
+      "bytes": 1235,
+      "sha256": "98dd66fc7b0763117c6838bb3c685de77bf3bf7ce27ece5fd6bd48da72188efa",
+      "containsPrerenderedMarker": false,
+      "containsCookieShellMarker": true,
+      "containsThemeNone": false,
+      "containsThemeLab": false,
+      "containsThemeLoading": true
+    },
+    {
+      "path": ".next/server/pages/404.html",
+      "bytes": 7922,
+      "sha256": "14584c75178f76c962036fa1b750edb8e0c92fa0d66e132367fb516b4903a4dd",
+      "containsPrerenderedMarker": false,
+      "containsCookieShellMarker": false,
+      "containsThemeNone": false,
+      "containsThemeLab": false,
+      "containsThemeLoading": false
+    },
+    {
+      "path": ".next/server/pages/500.html",
+      "bytes": 9433,
+      "sha256": "a69952ec8e26da577116bfb83ede8fac7b34eb3c64c870022afec63b31745736",
+      "containsPrerenderedMarker": false,
+      "containsCookieShellMarker": false,
+      "containsThemeNone": false,
+      "containsThemeLab": false,
+      "containsThemeLoading": false
+    }
+  ],
+  "responses": [
+    {
+      "name": "prerendered-no-cookie",
+      "url": "http://127.0.0.1:3211/prerendered",
+      "cookie": null,
+      "statusLine": "HTTP/1.1 200 OK",
+      "bytes": 6177,
+      "headers": {
+        "cache-control": "s-maxage=31536000",
+        "content-type": "text/html; charset=utf-8",
+        "x-nextjs-cache": "HIT",
+        "x-nextjs-prerender": "1, 1",
+        "x-nextjs-postponed": null
+      },
+      "containsThemeLab": false,
+      "containsThemeOther": false,
+      "containsThemeNone": false,
+      "containsThemeLoading": false,
+      "containsSubstringLab": false,
+      "containsPrerenderedMarker": true,
+      "containsCookieShellMarker": false
+    },
+    {
+      "name": "cookies-no-cookie",
+      "url": "http://127.0.0.1:3211/reads-cookies",
+      "cookie": null,
+      "statusLine": "HTTP/1.1 200 OK",
+      "bytes": 11612,
+      "headers": {
+        "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "content-type": "text/html; charset=utf-8",
+        "x-nextjs-cache": null,
+        "x-nextjs-prerender": "1",
+        "x-nextjs-postponed": "1"
+      },
+      "containsThemeLab": false,
+      "containsThemeOther": false,
+      "containsThemeNone": false,
+      "containsThemeLoading": true,
+      "containsSubstringLab": false,
+      "containsPrerenderedMarker": false,
+      "containsCookieShellMarker": true
+    },
+    {
+      "name": "cookies-theme-lab",
+      "url": "http://127.0.0.1:3211/reads-cookies",
+      "cookie": "theme=lab",
+      "statusLine": "HTTP/1.1 200 OK",
+      "bytes": 11609,
+      "headers": {
+        "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "content-type": "text/html; charset=utf-8",
+        "x-nextjs-cache": null,
+        "x-nextjs-prerender": "1",
+        "x-nextjs-postponed": "1"
+      },
+      "containsThemeLab": false,
+      "containsThemeOther": false,
+      "containsThemeNone": false,
+      "containsThemeLoading": true,
+      "containsSubstringLab": true,
+      "containsPrerenderedMarker": false,
+      "containsCookieShellMarker": true
+    },
+    {
+      "name": "cookies-theme-other",
+      "url": "http://127.0.0.1:3211/reads-cookies",
+      "cookie": "theme=other",
+      "statusLine": "HTTP/1.1 200 OK",
+      "bytes": 11615,
+      "headers": {
+        "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "content-type": "text/html; charset=utf-8",
+        "x-nextjs-cache": null,
+        "x-nextjs-prerender": "1",
+        "x-nextjs-postponed": "1"
+      },
+      "containsThemeLab": false,
+      "containsThemeOther": false,
+      "containsThemeNone": false,
+      "containsThemeLoading": true,
+      "containsSubstringLab": false,
+      "containsPrerenderedMarker": false,
+      "containsCookieShellMarker": true
+    }
+  ],
+  "limitations": [
+    "One local Node process on this VM. This is not a production deployment and not a benchmark.",
+    "cacheComponents and partialPrefetching are the create-next-app 16.4.5 defaults. A project that turns Cache Components off is a different setup and was not measured.",
+    "The layout does not load Google fonts, so font fetching is outside this result.",
+    "Request evidence is next start on 127.0.0.1, not a CDN or hosting platform.",
+    "Route symbols and error text are whatever this build printed. Docs were used to choose the fixture, not to fill in missing output."
+  ]
+}
