@@ -1,8 +1,8 @@
 ---
 title: "Bits, Bytes, and Bases: The Representation Layer"
-description: "Storage units, base conversions, and binary and hex arithmetic with borrows — the representation layer you need before reading C and C++ binaries."
+description: "Storage units, base conversion, and binary and hex arithmetic with borrows — the data representation layer behind most integer bugs in C."
 slug: bits-bytes-and-bases
-category: reverse-engineering
+category: c-basics
 authorId: owner
 status: published
 review: approved
@@ -16,7 +16,7 @@ sources:
 corrections: []
 ---
 
-Before you read a disassembly listing, you have to be fluent in what the machine actually stores. Registers are bit patterns. A memory dump is bytes. An immediate operand printed as `0x4C8` is the same value as `1224` or `10011001000`. This note covers the representation layer: storage units, base conversion, and arithmetic with carries and borrows.
+Before you trust a `printf` output or an integer that overflows, you have to be fluent in what the machine actually stores. Registers are bit patterns. A memory dump is bytes. An immediate operand printed as `0x4C8` is the same value as `1224` or `10011001000`. This note covers the representation layer: storage units, base conversion, and arithmetic with carries and borrows.
 
 ## Storage units
 
@@ -31,7 +31,7 @@ A **byte** is eight bits. It is the smallest unit the machine addresses: a point
 | dword (double word) | 32 bits | `int`, `uint32_t` |
 | qword (quad word) | 64 bits | `long long`, `uint64_t`, pointer |
 
-That table is worth memorizing, because debuggers and disassemblers use these names constantly. A `DWORD PTR [rbp-0x8]` in a listing is a 32-bit read at a fixed offset from the frame pointer. A `QWORD PTR [rax]` is a 64-bit read at an address held in `rax`.
+That table is worth memorizing, because C types are not guaranteed widths and debuggers use these names constantly. A `DWORD PTR [rbp-0x8]` in a debugger view is a 32-bit read at a fixed offset from the frame pointer. A `QWORD PTR [rax]` is a 64-bit read at an address held in `rax`.
 
 Note that "word" is a moving target. On x86 it means 16 bits, inherited from the 8086. In some C standards and on other architectures it can mean the natural register width. When the width matters, say the width. Say "16-bit" rather than "word".
 
@@ -44,7 +44,7 @@ Four bases appear in this work:
 - Octal: each digit takes 0-7.
 - Hexadecimal: each digit takes 0-9 and a-f, where a=10, b=11, c=12, d=13, e=14, f=15.
 
-Hexadecimal is the default notation in disassembly output, memory dumps, and file offsets. It is not a formality. Two hex digits map cleanly onto one byte, which is why a 4-byte instruction shows up as eight hex characters. Reading hex as pairs of digits, left to right, gives you the bytes in order.
+Hexadecimal is the default notation in compiler diagnostics, memory dumps, and file offsets. It is not a formality. Two hex digits map cleanly onto one byte, which is why a 4-byte `int` shows up as eight hex characters. Reading hex as pairs of digits, left to right, gives you the bytes in order.
 
 Capacity units are powers of 1024:
 
@@ -124,14 +124,14 @@ Column by column, right to left:
 
 Result `0x1EB`, which is 491. Check it: `0x3A2` is 930, `0x1B7` is 439, and 930 - 439 = 491.
 
-## Why this matters in a debugger
+## Why this matters in C
 
-Two things follow directly from the above and show up in every reversing session.
+Two things follow directly from the above and account for most integer bugs in C.
 
-First, **signed and unsigned are the same bits**. A 32-bit value `0xFFFFFFFF` is 4294967295 as unsigned and -1 as signed. The subtraction `0x00000000 - 0x00000001` does not "underflow" in the arithmetic unit. It wraps to `0xFFFFFFFF`, and whether that reads as a huge number or as minus one depends only on the instruction the compiler chose: `jb` versus `jl`, `mul` versus `imul`. When you see a comparison in a listing, check whether the branch after it is signed or unsigned. That tells you what the source declared.
+First, **signed and unsigned are the same bits**. A 32-bit value `0xFFFFFFFF` is 4294967295 as unsigned and -1 as signed. The subtraction `0x00000000 - 0x00000001` does not "underflow" in the arithmetic unit. It wraps to `0xFFFFFFFF`, and whether that reads as a huge number or as minus one depends only on the instruction the compiler chose: `jb` versus `jl`, `mul` versus `imul`. When a comparison surprises you, look at which branch the compiler emitted. That tells you how the operands were declared, regardless of what the code comment claims.
 
 Second, **widths truncate silently**. Adding two 32-bit values in a 32-bit register discards the carry out of bit 31. That is why `int` overflow is undefined behavior in C but perfectly well defined at the instruction level. The hardware does the obvious thing. The compiler is allowed to assume you never overflow, and optimizes accordingly.
 
 ## What comes next
 
-Bases and borrows are the floor. The next layer up is two's complement in detail: how negation works, why `-x` is `~x + 1`, and how sign extension differs from zero extension when a narrow value is widened into a 64-bit register. After that, the C type system and what the compiler actually emits for each type.
+Bases and borrows are the floor. The next layer up is two's complement in detail: how negation works, why `-x` is `~x + 1`, and how sign extension differs from zero extension when a narrow value is widened into a 64-bit register. After that, the C integer type system and what the compiler actually emits for each type.

@@ -1,9 +1,9 @@
 export const categories = {
-  "reverse-engineering": {
-    slug: "reverse-engineering",
-    name: "Reverse Engineering",
+  "c-basics": {
+    slug: "c-basics",
+    name: "C Basics",
     description:
-      "Notes on C and C++ reverse engineering: data representation, calling conventions, compiler output, and binary analysis fundamentals.",
+      "C fundamentals from the bottom up: data representation, integer types and widths, bases and bit patterns, and what the compiler actually emits.",
   },
   "app-router": {
     slug: "app-router",
