@@ -8,12 +8,14 @@ status: published
 review: approved
 editorialVersion: 1
 publishedAt: "2026-12-14T14:56:00.000Z"
-updatedAt: "2026-12-14T14:56:00.000Z"
+updatedAt: "2026-12-16T17:25:00.000Z"
 sources:
   - title: "进制"
     url: "https://zcnwvv3680b2.feishu.cn/wiki/Ps4dwxh64itsLQkSvYAcxo3snsc"
     accessed: "2026-12-14"
-corrections: []
+corrections:
+  - date: "2026-12-16"
+    note: "Technical review corrections: byte and CHAR_BIT wording, pointer arithmetic steps, endianness in memory dumps, IEC binary prefixes versus SI decimal prefixes, and the signed overflow and instruction-level comparison section."
 ---
 
 Before you trust a `printf` output or an integer that overflows, you have to be fluent in what the machine actually stores. Registers are bit patterns. A memory dump is bytes. An immediate operand printed as `0x4C8` is the same value as `1224` or `10011001000`. This note covers the representation layer: storage units, base conversion, and arithmetic with carries and borrows.
@@ -22,18 +24,20 @@ Before you trust a `printf` output or an integer that overflows, you have to be 
 
 The smallest unit is a **bit**, one binary digit. A bit carries no magnitude worth speaking of; its value is that it distinguishes exactly two states. On, off. True, false. Set, clear.
 
-A **byte** is eight bits. It is the smallest unit the machine addresses: a pointer steps in bytes, not bits. Everything else is a multiple of a byte.
+A **byte** is the smallest addressable unit of memory. C does not fix it at eight bits: `sizeof(char)` is 1 by definition, and `<limits.h>` only guarantees `CHAR_BIT >= 8`. On x86-64, ARM64, and every other platform this blog targets, `CHAR_BIT` is 8, so a byte is eight bits.
+
+Pointers do not step in bytes. Adding 1 to a `T *` moves it by `sizeof(T)` bytes. For `unsigned char *` that step is one byte, which is why an `unsigned char *` is the usual way to walk the individual bytes of an object.
 
 | Unit | Width | C/C++ type on common x86-64 ABIs |
 | --- | --- | --- |
-| byte | 8 bits | `char`, `uint8_t` |
+| byte | 8 bits | `char`, `unsigned char` |
 | word | 16 bits | `short`, `uint16_t` |
 | dword (double word) | 32 bits | `int`, `uint32_t` |
 | qword (quad word) | 64 bits | `long long`, `uint64_t`, pointer |
 
-That table is worth memorizing, because C types are not guaranteed widths and debuggers use these names constantly. A `DWORD PTR [rbp-0x8]` in a debugger view is a 32-bit read at a fixed offset from the frame pointer. A `QWORD PTR [rax]` is a 64-bit read at an address held in `rax`.
+The widths in this table are what these ABIs provide, not what ISO C promises. A debugger will show `DWORD PTR [rbp-0x8]` for a 32-bit read at a fixed offset from the frame pointer, and `QWORD PTR [rax]` for a 64-bit read at the address held in `rax`.
 
-Note that "word" is a moving target. On x86 it means 16 bits, inherited from the 8086. In some C standards and on other architectures it can mean the natural register width. When the width matters, say the width. Say "16-bit" rather than "word".
+Note that "word" is a moving target. On x86 it means 16 bits, inherited from the 8086. On other architectures the word size is the natural register width — 32 bits on many ARM cores, 64 bits on Alpha and on ARM64 in its 64-bit mode. This is architecture terminology, not a C guarantee. When the width matters, say the width. Say "16-bit" rather than "word".
 
 ## Base conversions and capacity units
 
@@ -44,19 +48,21 @@ Four bases appear in this work:
 - Octal: each digit takes 0-7.
 - Hexadecimal: each digit takes 0-9 and a-f, where a=10, b=11, c=12, d=13, e=14, f=15.
 
-Hexadecimal is the default notation in compiler diagnostics, memory dumps, and file offsets. It is not a formality. Two hex digits map cleanly onto one byte, which is why a 4-byte `int` shows up as eight hex characters. Reading hex as pairs of digits, left to right, gives you the bytes in order.
+Hexadecimal is common in compiler diagnostics, memory dumps, and file offsets, and it is not a formality. Two hex digits map cleanly onto one byte, which is why a 4-byte `int` shows up as eight hex characters.
 
-Capacity units are powers of 1024:
+Keep two views apart. When a debugger prints the **value** `0x12345678`, the most significant byte comes first, as in decimal. When it prints a **memory dump**, the bytes appear in address order, lowest address first. On a little-endian x86-64 machine those two views disagree: the value `0x12345678` is stored as the bytes `78 56 34 12`. Big-endian machines store it as `12 34 56 78`. A dump that starts `78 56 34 12` on an x86-64 box is a little-endian `0x12345678`, not a different number.
 
-```
-1 KB = 1024 B
-1 MB = 1024 KB
-1 GB = 1024 MB
-1 TB = 1024 GB
-1 PB = 1024 TB
-```
+Prefixes are defined twice, and the two definitions differ:
 
-This is why a drive sold as "1 TB" reports less in the operating system. The vendor counts decimal: 1 TB = 1000^4 bytes. The OS counts binary: 1000^4 / 1024^4 is roughly 0.909. The difference is not lost space. It is two different definitions of the same suffix.
+| Decimal (SI) | Value | Binary (IEC) | Value |
+| --- | --- | --- | --- |
+| 1 kB | 1000 B | 1 KiB | 1024 B |
+| 1 MB | 1000^2 B | 1 MiB | 1024^2 B |
+| 1 GB | 1000^3 B | 1 GiB | 1024^3 B |
+| 1 TB | 1000^4 B | 1 TiB | 1024^4 B |
+| 1 PB | 1000^5 B | 1 PiB | 1024^5 B |
+
+This is why a drive sold as "1 TB" shows up as about 931 GB in an OS that divides by 1024. The vendor counts decimal: 1 TB = 1000^4 bytes. Divided by 1024^4, that is about 0.9095 TiB. The difference is not lost space. It is two different definitions behind the same-looking suffix. Not every system displays binary units: macOS and several Linux file managers count decimal, and Windows and many command-line tools count binary. The IEC names `KiB`, `MiB`, and so on are unambiguous, but most software still prints `KB` for 1024 bytes.
 
 ## Binary addition
 
@@ -126,11 +132,15 @@ Result `0x1EB`, which is 491. Check it: `0x3A2` is 930, `0x1B7` is 439, and 930 
 
 ## Why this matters in C
 
-Two things follow directly from the above and account for most integer bugs in C.
+Two facts follow from the above, and they explain most integer bugs in C. They are often confused with each other, so keep them separate.
 
-First, **signed and unsigned are the same bits**. A 32-bit value `0xFFFFFFFF` is 4294967295 as unsigned and -1 as signed. The subtraction `0x00000000 - 0x00000001` does not "underflow" in the arithmetic unit. It wraps to `0xFFFFFFFF`, and whether that reads as a huge number or as minus one depends only on the instruction the compiler chose: `jb` versus `jl`, `mul` versus `imul`. When a comparison surprises you, look at which branch the compiler emitted. That tells you how the operands were declared, regardless of what the code comment claims.
+First, **the same 32 bits can mean two numbers**. As an `unsigned int`, `0xFFFFFFFF` is 4294967295. As an `int`, those bits are -1. The bits do not carry a tag. It is the C type that decides how they are interpreted.
 
-Second, **widths truncate silently**. Adding two 32-bit values in a 32-bit register discards the carry out of bit 31. That is why `int` overflow is undefined behavior in C but perfectly well defined at the instruction level. The hardware does the obvious thing. The compiler is allowed to assume you never overflow, and optimizes accordingly.
+Second, **the machine instruction and the C expression are not the same thing**. Take `0x00000000 - 0x00000001`. In C both operands are `int`, so this is signed subtraction. At the instruction level `sub eax, ebx` produces `0xFFFFFFFF` with no trap; the CPU does not know or care whether the operands were meant as signed. The C compiler, however, may assume signed arithmetic never overflows, because signed overflow is undefined behavior. It can fold or reorder expressions on that assumption, so a runtime result of -1 does not make the C expression well defined. With `unsigned int` operands the same instruction gives 4294967295, and that result is guaranteed: unsigned arithmetic is defined modulo 2^32.
+
+The same split applies to comparisons. An unsigned comparison after a subtraction uses a branch like `jb` or `ja`; a signed one uses `jl` or `jg`. But the branch alone does not tell you how the operands were declared. The compiler can choose instructions after it has folded types, inlined functions, or rewritten a loop, and optimization can change which branch appears. When a comparison surprises you, read the declarations and the usual arithmetic conversions first, then the assembly.
+
+Widths behave the same way. In a 32-bit register, adding two 32-bit values discards the carry out of bit 31. That is well defined for `unsigned int`. For `int` it is signed overflow, which is undefined behavior: the hardware does something obvious, but the compiler is allowed to assume it never happens. Negation is another trap. `-INT_MIN` has no representable `int` result, so writing `-x` to dodge a comparison with `INT_MIN` is itself undefined behavior when `x == INT_MIN`.
 
 ## What comes next
 
