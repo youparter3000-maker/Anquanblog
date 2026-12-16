@@ -67,16 +67,19 @@ function parseFrontmatter(raw) {
     }
 
     // A plain key. It may be indented when it belongs to the current list
-    // item. If we were building a list item, this key belongs to it.
-    const kv = /^\s*([A-Za-z0-9_]+):\s*(.*)$/.exec(line);
+    // item. Only an indented key belongs to the item: a key at column 0
+    // starts a new top-level field and closes the list first.
+    const kv = /^(\s*)([A-Za-z0-9_]+):\s*(.*)$/.exec(line);
     if (!kv) throw new Error(`Cannot read frontmatter line: ${line}`);
-    const key = kv[1];
-    const value = kv[2];
+    const key = kv[2];
+    const value = kv[3];
 
-    if (currentItem) {
+    if (kv[1].length > 0 && currentItem) {
       currentItem[key] = coerce(value);
       continue;
     }
+    flushItem();
+    listKey = null;
     if (value === "") {
       flushItem();
       listKey = key;
