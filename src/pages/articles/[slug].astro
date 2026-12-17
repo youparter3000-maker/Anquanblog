@@ -3,6 +3,7 @@ import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import AdSlot from "../../components/AdSlot.astro";
 import ArticleList from "../../components/ArticleList.astro";
+import Comments from "../../components/Comments.astro";
 import { getPublicArticles } from "../../lib/articles";
 import { formatUtc } from "../../lib/dates.mjs";
 import { authorById, categoryBySlug } from "../../lib/lookups";
@@ -79,4 +80,5 @@ const pathname = articlePath(data.slug);
     <h2>Related articles</h2>
     {related.length === 0 ? <p>No other published articles in this category yet.</p> : <ArticleList articles={related} />}
   </article>
+  <Comments />
 </Base>

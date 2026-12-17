@@ -114,6 +114,18 @@ h3 { font-size: 1.15rem; line-height: 1.35; }
   font-size: 0.95rem;
 }
 .experiment-record summary { cursor: pointer; }
+
+.comments {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+.comments-note {
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
 .content a, .article-list a { overflow-wrap: anywhere; }
 
 .content pre {

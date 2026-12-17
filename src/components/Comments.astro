@@ -1,0 +1,38 @@
+---
+import { commentsConfig } from "../config/comments.mjs";
+
+const { repo, repoId, category, categoryId, theme, lang, lazy } = commentsConfig;
+---
+
+{
+  commentsConfig.enabled && (
+    <section class="comments measure" id="comments" aria-labelledby="comments-heading">
+      <h2 id="comments-heading">Comments</h2>
+      <p class="comments-note">
+        Powered by <a href="https://giscus.app" rel="noreferrer">giscus</a>. Sign in with GitHub to join the
+        discussion. Comments are stored in this site’s own GitHub Discussions, not in a third-party database.
+      </p>
+      <script
+        is:inline
+        src="https://giscus.app/client.js"
+        data-repo={repo}
+        data-repo-id={repoId}
+        data-category={category}
+        data-category-id={categoryId}
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme={theme}
+        data-lang={lang}
+        data-loading={lazy ? "lazy" : "eager"}
+        crossorigin="anonymous"
+        async
+      ></script>
+      <noscript>
+        <p>Loading comments requires JavaScript. You can still reply through GitHub Discussions.</p>
+      </noscript>
+    </section>
+  )
+}
