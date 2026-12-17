@@ -6,15 +6,13 @@ A GitHub account is required to post.
 
 ## Current state
 
-`src/config/comments.mjs` ships with an empty `categoryId`. While it is empty:
+**Enabled.** `src/config/comments.mjs` holds the `General` category ID, and every published article
+renders the giscus widget at the bottom.
 
-- no comments section is rendered on article pages
-- the giscus script is **not** loaded at all
-- builds and page output are byte-for-byte unaffected
+If `categoryId` is ever cleared, the component degrades silently: no comments section is rendered and
+no giscus script is loaded. This makes it safe to disable comments without touching templates.
 
-This is intentional: comments only go live once the GitHub side is set up.
-
-## What you need to do on GitHub
+## How the GitHub side was set up
 
 **1. Enable Discussions**
 
@@ -38,7 +36,7 @@ generate a script tag. Copy the value of `data-category-id` — it looks like
 Edit `src/config/comments.mjs`:
 
 ```js
-const categoryId = "DIC_kwDOWTGpog4CUxxxx"; // your value from giscus.app
+const categoryId = "DIC_kwDOWTGpos4DNtVO"; // General category, from giscus.app
 ```
 
 Commit and push. Cloudflare Pages rebuilds automatically and comments appear at the bottom of every
