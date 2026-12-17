@@ -1,16 +1,44 @@
 ---
 import Base from "../layouts/Base.astro";
 import { collectionGraph } from "../lib/schema.mjs";
-import { titled } from "../lib/paths.mjs";
+import { articlePath, titled } from "../lib/paths.mjs";
+import { getPublicArticles } from "../lib/articles";
 
 const title = titled("Corrections");
 const description = "Dated notes attached to published articles.";
+
+const articles = await getPublicArticles();
+const records = articles
+  .flatMap((article) =>
+    article.data.corrections.map((correction) => ({
+      ...correction,
+      title: article.data.title,
+      slug: article.data.slug,
+    })),
+  )
+  .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 ---
 
 <Base title={title} description={description} pathname="/corrections/" jsonLd={collectionGraph({ name: "Corrections", description, path: "/corrections/" })}>
   <h1>Corrections</h1>
   <div class="content">
     <p>A correction is a dated note on the article that says what changed. The note on the article is the public record.</p>
-    <p>No corrections are recorded yet. A later edit that changes a finding should say what the earlier run showed and what the new run showed.</p>
+    {
+      records.length === 0 ? (
+        <p>No corrections are recorded yet. A later edit that changes a finding should say what the earlier run showed and what the new run showed.</p>
+      ) : (
+        <ul>
+          {records.map((record) => (
+            <li>
+              <time datetime={record.date}>{record.date}</time>
+              {" — "}
+              <a href={articlePath(record.slug)}>{record.title}</a>
+              {": "}
+              {record.note}
+            </li>
+          ))}
+        </ul>
+      )
+    }
   </div>
 </Base>
