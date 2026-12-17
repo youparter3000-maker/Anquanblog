@@ -22,7 +22,7 @@ export const GET: APIRoute = async () => {
       return `<item><title>${escapeXml(article.data.title)}</title><link>${escapeXml(link)}</link><guid isPermaLink="true">${escapeXml(link)}</guid><pubDate>${escapeXml(new Date(article.data.publishedAt).toUTCString())}</pubDate><description>${escapeXml(article.data.description)}</description></item>`;
     })
     .join("");
-  const xml = `<?xml version="1.0" encoding="utf-8"?><rss version="2.0"><channel><title>${escapeXml(SITE_NAME)}</title><link>${escapeXml(home)}</link><description>${escapeXml("Published articles from the provisional publication. Drafts are excluded.")}</description><language>en</language>${items}</channel></rss>`;
+  const xml = `<?xml version="1.0" encoding="utf-8"?><rss version="2.0"><channel><title>${escapeXml(SITE_NAME)}</title><link>${escapeXml(home)}</link><description>${escapeXml("Published articles from Slove's Notes. Drafts are excluded.")}</description><language>en</language>${items}</channel></rss>`;
   return new Response(xml, {
     headers: { "Content-Type": "application/rss+xml; charset=utf-8" },
   });

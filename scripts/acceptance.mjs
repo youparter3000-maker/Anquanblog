@@ -398,7 +398,7 @@ fs.writeFileSync(path.join(httpDir, "unauthorized.headers"), unauth.headerText);
 fs.writeFileSync(path.join(httpDir, "unauthorized.body.html"), unauth.body);
 record(
   "preview.unauthorized",
-  unauth.status === 401 && !unauth.body.includes(articleTitle) && !unauth.body.includes("DRAFT_SENTINEL") && !unauth.body.includes("Provisional Field Notes")
+  unauth.status === 401 && !unauth.body.includes(articleTitle) && !unauth.body.includes("DRAFT_SENTINEL") && !unauth.body.includes("Slove's Notes")
     ? "PASS"
     : "FAIL",
   "Unauthorized HTTP does not return publication content. The token is not recorded.",

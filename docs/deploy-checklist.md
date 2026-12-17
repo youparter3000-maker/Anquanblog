@@ -84,7 +84,7 @@ NODE_VERSION = 22
 - [ ] 首页能打开，排版正常
 - [ ] 点进文章页，正文、代码块、表格都正常
 - [ ] 页面**没有**左右两侧的广告虚线框（广告默认关闭，这是对的）
-- [ ] 顶部有黄色横幅 "Provisional working title"（这是预期的，上线时再处理）
+- [ ] 顶部没有临时的 "working title" 横幅（该横幅已移除）
 - [ ] 查看网页源代码，`<meta name="robots">` 是 `noindex, nofollow`
 
 **这一步是 `noindex` 完全正确**——首次部署是 staging 状态，不该被搜索引擎收录。

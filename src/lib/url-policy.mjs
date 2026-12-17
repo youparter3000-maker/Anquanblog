@@ -1,4 +1,4 @@
-export const SITE_NAME = "Provisional Field Notes";
+export const SITE_NAME = "Slove's Notes";
 export const TEMPORARY_ORIGIN = "https://origin.invalid";
 
 export function resolveOrigin(env = process.env) {
