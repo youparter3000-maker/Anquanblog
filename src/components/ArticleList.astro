@@ -1,5 +1,5 @@
 ---
-import { formatUtc } from "../lib/dates.mjs";
+import { formatDate } from "../lib/dates.mjs";
 import { authorById, categoryBySlug } from "../lib/lookups";
 import { articlePath, authorPath, categoryPath } from "../lib/paths.mjs";
 
@@ -30,7 +30,7 @@ const { articles } = Astro.props as { articles: Row[] };
             {" · "}
             <a href={categoryPath(article.data.category)}>{categoryBySlug(article.data.category).name}</a>
             {" · "}
-            <time datetime={article.data.publishedAt}>{formatUtc(article.data.publishedAt)}</time>
+            <time datetime={article.data.publishedAt}>{formatDate(article.data.publishedAt)}</time>
           </p>
         </li>
       ))}

@@ -5,7 +5,7 @@ import AdSlot from "../../components/AdSlot.astro";
 import ArticleList from "../../components/ArticleList.astro";
 import Comments from "../../components/Comments.astro";
 import { getPublicArticles } from "../../lib/articles";
-import { formatUtc } from "../../lib/dates.mjs";
+import { formatDate } from "../../lib/dates.mjs";
 import { authorById, categoryBySlug } from "../../lib/lookups";
 import { articlePath, authorPath, categoryPath, titled } from "../../lib/paths.mjs";
 import { articleGraph } from "../../lib/schema.mjs";
@@ -39,9 +39,9 @@ const pathname = articlePath(data.slug);
     <p class="byline">
       <a href={authorPath(author.id)} rel="author">{author.name}</a>
       {" · Published "}
-      <time datetime={data.publishedAt}>{formatUtc(data.publishedAt)}</time>
+      <time datetime={data.publishedAt}>{formatDate(data.publishedAt)}</time>
       {" · Updated "}
-      <time datetime={data.updatedAt}>{formatUtc(data.updatedAt)}</time>
+      <time datetime={data.updatedAt}>{formatDate(data.updatedAt)}</time>
       {" · Editorial version "}
       {data.editorialVersion}
     </p>
