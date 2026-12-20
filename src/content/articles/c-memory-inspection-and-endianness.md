@@ -9,6 +9,7 @@ review: approved
 editorialVersion: 1
 publishedAt: "2026-12-17T14:44:00.000Z"
 updatedAt: "2026-12-20T09:06:55.000Z"
+timeZone: "Asia/Shanghai"
 sources:
   - title: "Data in Memory and Floating-Point Encoding"
     url: "https://zcnwvv3680b2.feishu.cn/wiki/P6grwgSpNisXFBk75T5cnsesnYf"

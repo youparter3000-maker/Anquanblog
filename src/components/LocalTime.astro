@@ -1,11 +1,12 @@
 ---
-import { formatUtc } from "../lib/dates.mjs";
+import { formatInZone } from "../lib/dates.mjs";
 
 interface Props {
   iso: string;
+  timeZone: string;
 }
 
-const { iso } = Astro.props;
+const { iso, timeZone } = Astro.props;
 ---
 
-<time datetime={iso} data-local-date>{formatUtc(iso)}</time>
+<time datetime={iso}>{formatInZone(iso, timeZone)}</time>

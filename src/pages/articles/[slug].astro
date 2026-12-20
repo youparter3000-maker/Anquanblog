@@ -39,9 +39,9 @@ const pathname = articlePath(data.slug);
     <p class="byline">
       <a href={authorPath(author.id)} rel="author">{author.name}</a>
       {" · Published "}
-      <LocalTime iso={data.publishedAt} />
+      <LocalTime iso={data.publishedAt} timeZone={data.timeZone} />
       {" · Updated "}
-      <LocalTime iso={data.updatedAt} />
+      <LocalTime iso={data.updatedAt} timeZone={data.timeZone} />
       {" · Editorial version "}
       {data.editorialVersion}
     </p>

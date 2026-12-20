@@ -32,6 +32,7 @@ const articles = defineCollection({
       editorialVersion: z.number().int().positive(),
       publishedAt: z.string().datetime(),
       updatedAt: z.string().datetime(),
+      timeZone: z.string().min(1).default("Asia/Shanghai"),
       sources: z
         .array(
           z.object({
