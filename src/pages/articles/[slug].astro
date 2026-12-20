@@ -59,14 +59,6 @@ const pathname = articlePath(data.slug);
         </p>
       </details>
     )}
-    <h2>Sources</h2>
-    <ul>
-      {data.sources.map((source) => (
-        <li>
-          <a href={source.url} rel="noreferrer">{source.title}</a> (accessed {source.accessed})
-        </li>
-      ))}
-    </ul>
     <h2>Corrections</h2>
     {data.corrections.length === 0 ? (
       <p>No corrections recorded.</p>

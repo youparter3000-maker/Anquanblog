@@ -8,9 +8,9 @@ status: published
 review: approved
 editorialVersion: 1
 publishedAt: "2026-12-16T16:13:23.000Z"
-updatedAt: "2026-12-16T17:25:00.000Z"
+updatedAt: "2026-12-20T09:06:55.000Z"
 sources:
-  - title: "ASCII字符集 逻辑运算 流程控制"
+  - title: "ASCII Character Set, Logic, and Control Flow"
     url: "https://zcnwvv3680b2.feishu.cn/wiki/WNhbwvoewiL6uokBpd9coVhvnLc"
     accessed: "2026-12-17"
 corrections:

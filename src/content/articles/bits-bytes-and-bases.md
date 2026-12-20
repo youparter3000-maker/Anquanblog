@@ -8,9 +8,9 @@ status: published
 review: approved
 editorialVersion: 1
 publishedAt: "2026-12-14T14:56:00.000Z"
-updatedAt: "2026-12-16T17:25:00.000Z"
+updatedAt: "2026-12-20T09:06:55.000Z"
 sources:
-  - title: "进制"
+  - title: "Bases"
     url: "https://zcnwvv3680b2.feishu.cn/wiki/Ps4dwxh64itsLQkSvYAcxo3snsc"
     accessed: "2026-12-14"
 corrections:

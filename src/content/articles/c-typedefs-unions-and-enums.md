@@ -8,9 +8,9 @@ status: published
 review: approved
 editorialVersion: 1
 publishedAt: "2026-12-17T13:48:00.000Z"
-updatedAt: "2026-12-17T13:48:00.000Z"
+updatedAt: "2026-12-20T09:06:55.000Z"
 sources:
-  - title: "复合数据类型"
+  - title: "Composite Data Types"
     url: "https://zcnwvv3680b2.feishu.cn/wiki/WQmmw4v1NigwofkMMpOc62m2nAb"
     accessed: "2026-12-17"
 corrections: []

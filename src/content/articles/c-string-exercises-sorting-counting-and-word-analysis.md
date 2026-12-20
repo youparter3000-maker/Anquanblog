@@ -8,9 +8,9 @@ status: published
 review: approved
 editorialVersion: 1
 publishedAt: "2026-12-16T17:40:00.000Z"
-updatedAt: "2026-12-16T17:40:00.000Z"
+updatedAt: "2026-12-20T09:06:55.000Z"
 sources:
-  - title: "字符串及字符串处理函数"
+  - title: "Strings and String Functions"
     url: "https://zcnwvv3680b2.feishu.cn/wiki/B47jw5J17iq6NekcWudcXkMQnmb"
     accessed: "2026-12-17"
 corrections: []

@@ -8,9 +8,9 @@ status: published
 review: approved
 editorialVersion: 1
 publishedAt: "2026-12-18T18:42:39.000Z"
-updatedAt: "2026-12-18T18:42:39.000Z"
+updatedAt: "2026-12-20T09:06:55.000Z"
 sources:
-  - title: "IDE介绍调试入门"
+  - title: "IDE and Debugging Introduction"
     url: "https://zcnwvv3680b2.feishu.cn/wiki/QsOdwRN4YivaqckyJHecE0V0nLQ"
     accessed: "2026-12-18"
 corrections:
@@ -43,7 +43,7 @@ Set a breakpoint by clicking the left margin or pressing `F9` on the line, then 
 
 ## Randomized base addresses and virtual memory
 
-The notes say to disable **随机基址** (randomized base address) under Project Properties → Linker → Advanced, after which `hInstance` points at `0x00400000`, in both console and Windows programs. The underlying idea is right — a process sees a private virtual address space, and processes are isolated from one another — but the fixed address is platform-specific.
+The notes say to disable **randomized base address** under Project Properties → Linker → Advanced, after which `hInstance` points at `0x00400000`, in both console and Windows programs. The underlying idea is right — a process sees a private virtual address space, and processes are isolated from one another — but the fixed address is platform-specific.
 
 `0x00400000` is the default image base for a **32-bit (x86)** executable. With ASLR enabled (the default), Windows relocates the image and the base varies per run. On x64 the default base is `0x0000000140000000`. Measured with `GetModuleHandle(NULL)` under MSVC 14.44:
 
@@ -71,13 +71,13 @@ Several properties change what the debugger actually launches. The notes point a
 
 The notes distinguish three include settings, and the distinction is worth keeping:
 
-- **包含目录 (Include Directories)** — global, per-user/per-platform list, searched for angle-bracket includes `<...>`.
-- **附加包含目录 (Additional Include Directories)** — per-project, under C/C++ → General; this is where local headers usually go.
-- **外部包含目录** — headers outside the project tree.
+- **Include Directories** — global, per-user/per-platform list, searched for angle-bracket includes `<...>`.
+- **Additional Include Directories** — per-project, under C/C++ → General; this is where local headers usually go.
+- **External include directories** — headers outside the project tree.
 
 In modern VS the first two both end up as compiler include paths; prefer **Additional Include Directories** for anything project-specific so the setting travels with the project file. Quote includes `"..."` search the source file's own directory before the include paths, angle includes `<...>` do not.
 
-**符号 (symbols)** are `.pdb` files. The Options → Debugging → Symbols page controls which symbol locations are searched and whether to load symbols for all modules or just selected ones. The source says "symbol files are pdb debug files"; precisely, a PDB holds the debug information that maps machine code back to source lines and local variable names. Without matching PDBs, the debugger stops at an address but cannot show meaningful names or line numbers. Microsoft's public symbol server is the usual source for system DLLs.
+**Symbols** are `.pdb` files. The Options → Debugging → Symbols page controls which symbol locations are searched and whether to load symbols for all modules or just selected ones. The source says "symbol files are pdb debug files"; precisely, a PDB holds the debug information that maps machine code back to source lines and local variable names. Without matching PDBs, the debugger stops at an address but cannot show meaningful names or line numbers. Microsoft's public symbol server is the usual source for system DLLs.
 
 ## Editor and navigation shortcuts
 
@@ -88,7 +88,7 @@ The notes list a few editor shortcuts. Two need correcting against Microsoft's d
 | `Ctrl+J` | `Edit.ListMembers` | Reopens the IntelliSense member list if it was dismissed. |
 | `Ctrl+F` | `Edit.Find` | Find within the current file. |
 | `Ctrl+T` | `Edit.GoToAll` | Go to a type, file, or symbol across the solution. |
-| `Shift+F12` | `Edit.FindAllReferences` | Find all references — the command behind "查找所有引用" in the right-click menu. |
+| `Shift+F12` | `Edit.FindAllReferences` | Find all references — the command behind "Find All References" in the right-click menu. |
 
 The source described `Ctrl+T` as "search this file"; that is `Ctrl+F`. `Ctrl+T` opens Go To and searches by name across the whole solution. Right-click → **View Call Hierarchy** inspects who calls a method and what it calls. Bindings depend on the selected keyboard profile; check Tools → Options → Environment → Keyboard if one does not match. The remaining edit shortcuts (comment/uncomment, build, step) are in the setup article.
 
@@ -107,20 +107,20 @@ The notes list four kinds:
 - **Action breakpoint (tracepoint)** — logs a message to the Output window when hit, optionally without stopping. Useful when you want a value over many iterations rather than one pause.
 - **Data breakpoint** — stops when the value at an address changes. Set it on a variable or address when you know *what* is being corrupted but not *which* statement does it.
 
-Also listed: **重启调试 (Restart, `Ctrl+Shift+F5`)** to begin a new run without stopping and starting manually, and the stepping commands — `F11` (Step Into), `F10` (Step Over), `Shift+F11` (Step Out). Step Into enters a call on the current line; Step Over runs it whole; Step Out returns from the current function.
+Also listed: **Restart (`Ctrl+Shift+F5`)** to begin a new run without stopping and starting manually, and the stepping commands — `F11` (Step Into), `F10` (Step Over), `Shift+F11` (Step Out). Step Into enters a call on the current line; Step Over runs it whole; Step Out returns from the current function.
 
 ## The debug windows
 
 When execution is stopped, the windows under Debug → Windows show different views of the same process:
 
-- **Watch / 监视** — add expressions and read their values; change the display radix (decimal/hex) and evaluate expressions on the spot.
-- **Memory / 内存** — raw bytes at an address, editable, with format and highlight controls.
-- **Call Stack / 调用堆栈** — the chain of active function calls; click a frame to inspect its locals.
-- **Modules / 模块** — loaded DLLs and the executable, with paths and symbol-load status. The notes' screenshot shows exactly this, including the "已加载符号 / 已跳过加载符号" column.
-- **Breakpoints / 断点** — list, disable, delete, or filter all breakpoints.
-- **Diagnostics Tools / 诊断工具** — CPU and memory usage during the run.
-- **Autos / 自动变量** — variables VS guesses are relevant near the current line. **Locals / 局部变量** — all variables in the current frame.
-- **Disassembly / 反汇编** and **Registers / 寄存器** — machine instructions and register values, for debugging below source level.
+- **Watch** — add expressions and read their values; change the display radix (decimal/hex) and evaluate expressions on the spot.
+- **Memory** — raw bytes at an address, editable, with format and highlight controls.
+- **Call Stack** — the chain of active function calls; click a frame to inspect its locals.
+- **Modules** — loaded DLLs and the executable, with paths and symbol-load status. The notes' screenshot shows exactly this, including the "symbols loaded / symbols skipped" column.
+- **Breakpoints** — list, disable, delete, or filter all breakpoints.
+- **Diagnostics Tools** — CPU and memory usage during the run.
+- **Autos** — variables VS guesses are relevant near the current line. **Locals** — all variables in the current frame.
+- **Disassembly** and **Registers** — machine instructions and register values, for debugging below source level.
 
 A Watch entry follows scope. A variable declared in a block is not readable from a breakpoint after the block ends; setting the breakpoint inside the block is the fix.
 

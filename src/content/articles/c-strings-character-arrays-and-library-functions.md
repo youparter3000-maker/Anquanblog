@@ -8,9 +8,9 @@ status: published
 review: approved
 editorialVersion: 1
 publishedAt: "2026-12-16T17:41:00.000Z"
-updatedAt: "2026-12-16T17:41:00.000Z"
+updatedAt: "2026-12-20T09:06:55.000Z"
 sources:
-  - title: "字符串及字符串处理函数"
+  - title: "Strings and String Functions"
     url: "https://zcnwvv3680b2.feishu.cn/wiki/B47jw5J17iq6NekcWudcXkMQnmb"
     accessed: "2026-12-17"
 corrections: []
@@ -70,7 +70,7 @@ The notes' input loop has two defects:
 while (1) {
     char c;
     c = getchar();
-    printf("输出的字符是：%d\n", c);
+    printf("The output character is: %d\n", c);
 }
 ```
 
@@ -113,7 +113,7 @@ These are byte-string functions unless marked wide. The notes list their names b
 - `strtol(s, &end, base)` accepts base 0 for decimal, octal, and hexadecimal, and base 2 for strings of binary digits. With base 0, MSVC 14.39 in C17 mode parses `"0b1010"` as 0; the `0b` prefix is a C23 literal spelling, not a base-0 prefix in older modes. Check `end` to see what was consumed.
 - `toupper` and `tolower` take an `int` whose value must be representable as `unsigned char`, or `EOF`. Passing a negative `char` directly is undefined behaviour; cast to `(unsigned char)` first.
 - `strlwr` and `strupr` are not ISO C. MSVC accepts them as deprecated POSIX names for `_strlwr` and `_strupr` (compiler warning C4996). `wcslwr` and `wcsupr` are non-standard in the same way. Use a loop with `tolower` or `toupper` for portable code.
-- The `wcs*` family takes `wchar_t *`. MSVC uses 2-byte `wchar_t`, so `wcslen(L"你好啊，这是中文")` is 8 and the array occupies 18 bytes.
+- The `wcs*` family takes `wchar_t *`. MSVC uses 2-byte `wchar_t`, so `wcslen(L"abcdefgh")` is 8 and the array occupies 18 bytes.
 
 ## Worksheet 1–7: the library calls checked
 
@@ -121,7 +121,7 @@ The first seven programs in the attachment are demonstrations of the functions j
 
 ### 1. strcpy, strncpy, wcscpy, wcsncpy
 
-The notes declare `char cSrc[] = "犬nihao";` and copy it into `char cDest[8]`. In UTF-8 the source is 3 bytes for `犬` plus 5 for `nihao` plus the terminator: `strlen` is 8 and `sizeof cSrc` is 9. `strcpy` into an 8-byte array writes one byte past the end. Size the destination from the source, or at least `char cDest[9]`.
+The notes declare `char cSrc[] = "€nihao";` and copy it into `char cDest[8]`. In UTF-8 the source is 3 bytes for `€` plus 5 for `nihao` plus the terminator: `strlen` is 8 and `sizeof cSrc` is 9. `strcpy` into an 8-byte array writes one byte past the end. Size the destination from the source, or at least `char cDest[9]`.
 
 The bounded variant is fine as written:
 
@@ -132,7 +132,7 @@ strncpy(cDest1, cSrc1, 2);
 cDest1[2] = '\0';
 ```
 
-`strncpy` copies exactly two bytes here and adds nothing, so the explicit terminator is required. For the wide calls, `wchar_t wcSrc2[] = L"犬 means dog";` has 11 wide characters and `wcDest2[12]` fits. `wcsncpy(wcDest3, wcSrc3, 5); wcDest3[5] = '\0';` is the same pattern as the narrow version.
+`strncpy` copies exactly two bytes here and adds nothing, so the explicit terminator is required. For the wide calls, `wchar_t wcSrc2[] = L"€ means dog";` has 11 wide characters and `wcDest2[12]` fits. `wcsncpy(wcDest3, wcSrc3, 5); wcDest3[5] = '\0';` is the same pattern as the narrow version.
 
 ### 2. strcat, strncat, wcscat, wcsncat
 
@@ -154,7 +154,7 @@ MSVC 14.39 emits C4133 for both arguments and reads the `char` buffer as `wchar_
 
 ### 5–6. strlwr, wcslwr, strupr, wcsupr
 
-All four names are non-standard; on MSVC they compile with C4996. The corrected spelling on that compiler is `_strlwr` and `_strupr`. Also fix the label in program 6: `wcsupr` converts to uppercase, but the notes say `wcslwr转成小写` — "converted to lowercase" — for the uppercase call. Program 5 lowercases `"ABcDiiiokJ"` to `"abcdiiiokj"`; program 6 uppercases it to `"ABCDIIIOKJ"`.
+All four names are non-standard; on MSVC they compile with C4996. The corrected spelling on that compiler is `_strlwr` and `_strupr`. Also fix the label in program 6: `wcsupr` converts to uppercase, but the notes say `wcslwr` converts to lowercase for the uppercase call. Program 5 lowercases `"ABcDiiiokJ"` to `"abcdiiiokj"`; program 6 uppercases it to `"ABCDIIIOKJ"`.
 
 ### 7. strstr, wcsstr
 

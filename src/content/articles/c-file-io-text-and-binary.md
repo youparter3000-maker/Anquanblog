@@ -8,9 +8,9 @@ status: published
 review: approved
 editorialVersion: 1
 publishedAt: "2026-12-17T14:30:00.000Z"
-updatedAt: "2026-12-17T14:30:00.000Z"
+updatedAt: "2026-12-20T09:06:55.000Z"
 sources:
-  - title: "位,堆,文件"
+  - title: "Bits, Heap, and Files"
     url: "https://zcnwvv3680b2.feishu.cn/wiki/T6z4wuSHriH025kREPZcpfU6nlt"
     accessed: "2026-12-17"
 corrections: []
@@ -41,7 +41,7 @@ Always check `fopen` and always `fclose` a stream you opened. The notes do both 
 
 ## Text output
 
-`fprintf(pFile, "name:%s age:%d\n", "张三", 10);` formats into the stream. `fputs` writes a string without a newline; `fputc` writes one character. `fflush` pushes buffered output to the operating system. The notes' examples are correct, apart from the `"r+"` mode noted above.
+`fprintf(pFile, "name:%s age:%d\n", "Zhang San", 10);` formats into the stream. `fputs` writes a string without a newline; `fputc` writes one character. `fflush` pushes buffered output to the operating system. The notes' examples are correct, apart from the `"r+"` mode noted above.
 
 `\r\n` in the notes is a literal carriage return and newline. On Windows in text mode, writing `\n` is translated to `\r\n`, so writing `\r\n` can produce an extra carriage return. Prefer `\n` and let the mode handle it.
 

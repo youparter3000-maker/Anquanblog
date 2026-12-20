@@ -8,9 +8,9 @@ status: published
 review: approved
 editorialVersion: 1
 publishedAt: "2026-12-17T14:31:00.000Z"
-updatedAt: "2026-12-17T14:31:00.000Z"
+updatedAt: "2026-12-20T09:06:55.000Z"
 sources:
-  - title: "位,堆,文件"
+  - title: "Bits, Heap, and Files"
     url: "https://zcnwvv3680b2.feishu.cn/wiki/T6z4wuSHriH025kREPZcpfU6nlt"
     accessed: "2026-12-17"
 corrections: []

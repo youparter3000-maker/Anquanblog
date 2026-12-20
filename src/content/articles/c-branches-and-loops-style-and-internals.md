@@ -10,7 +10,7 @@ editorialVersion: 1
 publishedAt: "2026-12-20T08:33:51.000Z"
 updatedAt: "2026-12-20T08:54:30.000Z"
 sources:
-  - title: "分支和循环"
+  - title: "Branches and Loops"
     url: "https://zcnwvv3680b2.feishu.cn/wiki/ZokEw4y6oina6dkTqhqcOXRdnEe"
     accessed: "2026-12-18"
 corrections:
@@ -106,11 +106,11 @@ The attachment asks for `goto`-based versions of `do...while`, `while`, and `for
 
 ```c
 nIndex = 0;
-printf("Goto打印Index:%d\n", nIndex);
+printf("Goto index: %d\n", nIndex);
 nIndex++;
 DOWHILE_START:
 if (nIndex >= nLoopCount) goto DOWHILE_END;
-printf("Goto打印Index:%d\n", nIndex);
+printf("Goto index: %d\n", nIndex);
 nIndex++;
 goto DOWHILE_START;
 DOWHILE_END:
@@ -131,7 +131,7 @@ long long CalFactorial(int targetNum)
     for (int i = 1; i <= targetNum; i++) {
         nResult *= i;
     }
-    printf("n的阶乘是:\n%lld\n", nResult);
+    printf("Factorial of n:\n%lld\n", nResult);
 }
 ```
 

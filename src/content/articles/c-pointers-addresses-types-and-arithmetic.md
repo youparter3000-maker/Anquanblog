@@ -8,9 +8,9 @@ status: published
 review: approved
 editorialVersion: 1
 publishedAt: "2026-12-17T13:39:00.000Z"
-updatedAt: "2026-12-17T13:39:00.000Z"
+updatedAt: "2026-12-20T09:06:55.000Z"
 sources:
-  - title: "指针"
+  - title: "Pointers"
     url: "https://zcnwvv3680b2.feishu.cn/wiki/N5P3wFW0WiMFL8kI5wtc0qcmnn8"
     accessed: "2026-12-17"
 corrections: []
@@ -86,7 +86,7 @@ if (p != NULL) {
 
 ## Arrays and pointers are not the same kind of object
 
-The notes say: "数组名，是指针常量，不能更改值。数组名是没有内存空间的无法赋值的" — the array name is a pointer constant with no storage. That is wrong in a way that matters.
+The notes say that the array name is a pointer constant whose value cannot change and that it has no storage to assign to. That is wrong in a way that matters.
 
 An array object occupies `sizeof array` bytes and contains its elements. There is no separate pointer object inside it. In most expressions, the array name is converted to a pointer to its first element; that converted value can be copied into a pointer variable. The conversion does not happen when the array is the operand of `sizeof` or unary `&`, or when a string literal initialises a character array.
 

@@ -8,9 +8,9 @@ status: published
 review: approved
 editorialVersion: 1
 publishedAt: "2026-12-17T13:38:00.000Z"
-updatedAt: "2026-12-17T13:38:00.000Z"
+updatedAt: "2026-12-20T09:06:55.000Z"
 sources:
-  - title: "指针"
+  - title: "Pointers"
     url: "https://zcnwvv3680b2.feishu.cn/wiki/N5P3wFW0WiMFL8kI5wtc0qcmnn8"
     accessed: "2026-12-17"
 corrections: []
@@ -115,7 +115,7 @@ This is the one program that needs a rewrite. As posted:
 
 - `char cArray[64] = "    t  ";` is hardcoded, so the program does not read a string at all. The prompt says to input one.
 - `pMaxBegin` and `pMaxEnd` are `NULL`, but the loop evaluates `pEnd - pStart > pMaxEnd - pMaxBegin`. Subtracting null pointers is undefined behaviour; MSVC happened to treat them as equal and the program printed something, but the value is not defined by C.
-- The `nLen == 1` branch prints `%s` with the format string "查找到单词的个数" — word count — for a longest-word task.
+- The `nLen == 1` branch prints `%s` with the format string "words found" — word count — for a longest-word task.
 - `strncpy(cArray1, pMaxBegin, pMaxEnd - pMaxBegin)` copies the bytes without adding a terminator. `cArray1` is zero-initialised, so the demo happened to print a terminated string, but a non-zero buffer would not.
 - The range includes the spaces after `t`, so the posted program prints `longest=[t  ]` instead of `t`.
 - `isalpha(*pEnd)` again needs the unsigned-char cast.

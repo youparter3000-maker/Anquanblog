@@ -8,9 +8,9 @@ status: published
 review: approved
 editorialVersion: 1
 publishedAt: "2026-12-16T17:33:00.000Z"
-updatedAt: "2026-12-16T17:33:00.000Z"
+updatedAt: "2026-12-20T09:06:55.000Z"
 sources:
-  - title: "数组"
+  - title: "Arrays"
     url: "https://zcnwvv3680b2.feishu.cn/wiki/BtpnwZrLuipyV7kSU69cjEXMnSb"
     accessed: "2026-12-17"
 corrections: []
@@ -163,7 +163,7 @@ int SumOneRow(const int row[], int cols)
 /* SumRows(a, 2) is 21; SumOneRow(a[1], 3) is 15 */
 ```
 
-The notes write the parameter as `数组名[][索引]`; the second bracket holds the column count, which is the inner length. `int m[2][3]` as a parameter compiles, and the 2 is ignored, but it misleads the reader into thinking the function checks the row count. Use `int m[][3]` and pass `rows`. A function that needs to work with any column count should take a pointer to the first element and both dimensions, or a variable-length array parameter `int m[rows][cols]`, which MSVC does not support. The companion article on array exercises applies these forms to a matrix transpose, to maximum and minimum searches, and to row and column averages.
+The notes write the parameter as `array_name[][index]`; the second bracket holds the column count, which is the inner length. `int m[2][3]` as a parameter compiles, and the 2 is ignored, but it misleads the reader into thinking the function checks the row count. Use `int m[][3]` and pass `rows`. A function that needs to work with any column count should take a pointer to the first element and both dimensions, or a variable-length array parameter `int m[rows][cols]`, which MSVC does not support. The companion article on array exercises applies these forms to a matrix transpose, to maximum and minimum searches, and to row and column averages.
 
 ## The bubble sort, checked
 

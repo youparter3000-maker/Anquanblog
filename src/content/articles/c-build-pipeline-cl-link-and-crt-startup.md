@@ -8,9 +8,9 @@ status: published
 review: approved
 editorialVersion: 1
 publishedAt: "2026-12-17T14:38:00.000Z"
-updatedAt: "2026-12-17T14:38:00.000Z"
+updatedAt: "2026-12-20T09:06:55.000Z"
 sources:
-  - title: "c入门,编译链接"
+  - title: "C Introduction and Compile/Link"
     url: "https://zcnwvv3680b2.feishu.cn/wiki/AJmYwzz48ilWFTk6t9ecX0CLn8V"
     accessed: "2026-12-17"
 corrections: []
@@ -26,7 +26,7 @@ The embedded whiteboard draws four boxes:
 *.h, *.c  --preprocess-->  *.h, *.c  --compile-->  *.obj  --link-->  executable
 ```
 
-with a note under preprocessing: "处理宏定义，预编译指令，包含指令" — macros, preprocessor directives, include directives.
+with a note under preprocessing listing macros, preprocessor directives, and include directives.
 
 The stages and arrows are right. The second box is not. Preprocessing produces a **preprocessed translation unit**, conventionally a `.i` file, not another pair of `.h` and `.c` files. Headers are not compiled separately: their text is inserted into the source file that includes them, and the resulting translation unit is what the compiler sees. MSVC writes that file when you use `/P`:
 

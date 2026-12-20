@@ -8,9 +8,9 @@ status: published
 review: approved
 editorialVersion: 1
 publishedAt: "2026-12-17T13:30:00.000Z"
-updatedAt: "2026-12-17T13:30:00.000Z"
+updatedAt: "2026-12-20T09:06:55.000Z"
 sources:
-  - title: "作用域和预处理命令"
+  - title: "Scope and Preprocessor Directives"
     url: "https://zcnwvv3680b2.feishu.cn/wiki/BPjewlcMiiRmUhkIsYgciKd7npb"
     accessed: "2026-12-17"
 corrections: []
@@ -32,7 +32,7 @@ An object can have block scope, internal linkage, and static storage duration al
 
 A block is a compound statement, `{ ... }`. A variable declared inside it has block scope beginning at its declarator and ending at the closing brace. A parameter in a function declaration that is not a definition has function prototype scope; a parameter in a function definition has block scope that ends with the function body. Labels are the only names with function scope — they are visible everywhere in the function, including before their definition.
 
-The notes describe a "块作用域" correctly but then add that names in different scopes follow "就近原则", the nearest declaration wins. That is shadowing, and it has a precise form: an inner declaration hides an outer declaration of the same name from the point of the inner declaration to the end of the inner block.
+The notes describe block scope correctly but then add that names in different scopes follow the nearest-declaration rule: the nearest declaration wins. That is shadowing, and it has a precise form: an inner declaration hides an outer declaration of the same name from the point of the inner declaration to the end of the inner block.
 
 ```c
  int g_value = 1;
@@ -51,11 +51,11 @@ To reach the hidden file-scope object there is no scope operator in C; rename on
 
 ### File scope
 
-Any declaration at file scope — outside all functions and all blocks — has file scope, which extends to the end of the translation unit. It does **not** require `static`. The notes say "文件作用域 - 文件内可用，加上 static 关键字"; the `static` belongs to the next question, linkage, not to scope.
+Any declaration at file scope — outside all functions and all blocks — has file scope, which extends to the end of the translation unit. It does **not** require `static`. The notes tie file scope to `static`, but `static` belongs to the next question, linkage, not to scope.
 
 Removing `static` from a file-scope declaration does not shrink its scope. Adding `static` does not make it private to a block. It changes linkage.
 
-There is no separate "global scope" in the C standard. What the notes call 全局作用域 is a file-scope declaration with **external linkage**, which other translation units can see by writing their own `extern` declaration.
+There is no separate "global scope" in the C standard. What the notes call global scope is a file-scope declaration with **external linkage**, which other translation units can see by writing their own `extern` declaration.
 
 ## Linkage: which declaration owns the object
 

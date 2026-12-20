@@ -8,9 +8,9 @@ status: published
 review: approved
 editorialVersion: 1
 publishedAt: "2026-12-14T16:35:53.000Z"
-updatedAt: "2026-12-16T17:25:00.000Z"
+updatedAt: "2026-12-20T09:06:55.000Z"
 sources:
-  - title: "变量常量，运算符，格式化输入输出"
+  - title: "Variables, Constants, Operators, and Formatted I/O"
     url: "https://zcnwvv3680b2.feishu.cn/wiki/OOKSwHOMFibV3qkxCvmc8kl8nIg"
     accessed: "2026-12-15"
 corrections:
@@ -211,7 +211,7 @@ These are additional format checks, not replacements for length modifiers on `pr
 | `long x = 100L; printf("%ld", x);` | `100` | `long` matches `%l`, not the unmodified conversion. |
 | `size_t x = sizeof x; printf("%zu", x);` | `4` on the test's 32-bit Windows build, `8` on the listed 64-bit targets | Do not infer the pointer width from the build-name digits; use `sizeof` and `%zu`. |
 | `char a[3]; ptrdiff_t d = &a[2] - &a[0]; printf("%td", d);` | `2` | Subtraction is defined only between pointers into the same array, so the example uses two elements of one array. `<stddef.h>` supplies `ptrdiff_t`. |
-| `wchar_t s[] = L"你好"; printf("%ls", s);` | `你好` in a locale whose wide encoding can represent the characters | `%ls` is the right conversion for a wide string, but output depends on the locale and the console. In the default `"C"` locale on MSVC, this call returns -1 and prints nothing. |
+| `wchar_t s[] = L"café"; printf("%ls", s);` | `café` in a locale whose wide encoding can represent the characters | `%ls` is the right conversion for a wide string, but output depends on the locale and the console. In the default `"C"` locale on MSVC, this call returns -1 and prints nothing. |
 
 `%zd`, `%td`, `%jd`, and their unsigned forms are not synonyms for each other. `%zd` requires the signed type corresponding to `size_t`; it does not mean "print a pointer size". They are also not replacements for ordinary `%d` or `%i` input rules. For an example using a file offset rather than `ptrdiff_t`, `j` is right only if the expressed type really is `intmax_t`, which is `long long` with the particular MSVC setup in this note. Use the signed format for the stated type: a `size_t` variable is not an `int` or an `intmax_t` object. The actual `printf` result for `%t` is decimal integer text, not an inserted tab: `printf("\t%td", d)` has a tab from `\t` before the numeric field.
 

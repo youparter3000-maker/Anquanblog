@@ -8,9 +8,9 @@ status: published
 review: approved
 editorialVersion: 1
 publishedAt: "2026-12-17T14:43:00.000Z"
-updatedAt: "2026-12-17T14:43:00.000Z"
+updatedAt: "2026-12-20T09:06:55.000Z"
 sources:
-  - title: "内存中的数据,浮点编码"
+  - title: "Data in Memory and Floating-Point Encoding"
     url: "https://zcnwvv3680b2.feishu.cn/wiki/P6grwgSpNisXFBk75T5cnsesnYf"
     accessed: "2026-12-17"
 corrections: []
@@ -44,7 +44,7 @@ Repeatedly multiply the fraction by 2, record the integer part, and continue wit
 
 The notes' first example mixes bases: "0.625 * 10 = take 6, remainder 0.25" is decimal digit extraction, not a conversion to binary. It produces the decimal digits `.625`; the binary conversion is the multiply-by-2 sequence above.
 
-For `0.0025`, the notes multiply eight times without producing a 1, then a ninth time to get 1, and conclude "约等于 0.000000001". The binary digits really do begin `0.000000001...`, meaning the first 1 is at the ninth fractional bit. That is about `2^-9`, or 0.001953125, **not** `10^-9`. A string of binary digits is not a decimal power. Some decimal fractions never terminate in binary, which is the root of the `0.1 + 0.2` problem.
+For `0.0025`, the notes multiply eight times without producing a 1, then a ninth time to get 1, and conclude "approximately 0.000000001". The binary digits really do begin `0.000000001...`, meaning the first 1 is at the ninth fractional bit. That is about `2^-9`, or 0.001953125, **not** `10^-9`. A string of binary digits is not a decimal power. Some decimal fractions never terminate in binary, which is the root of the `0.1 + 0.2` problem.
 
 ## IEEE 754 binary32
 

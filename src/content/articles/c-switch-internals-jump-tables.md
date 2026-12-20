@@ -10,7 +10,7 @@ editorialVersion: 1
 publishedAt: "2026-12-20T08:33:51.000Z"
 updatedAt: "2026-12-20T08:54:30.000Z"
 sources:
-  - title: "Switch case机制"
+  - title: "Switch Case Mechanism"
     url: "https://zcnwvv3680b2.feishu.cn/wiki/RClNwxYBYi41rvkBixgcdBCcn1d"
     accessed: "2026-12-18"
 corrections:
@@ -24,7 +24,7 @@ A `switch` looks like a list of labels, but the compiler has to turn it into mac
 
 ## Making addresses reproducible
 
-The notes begin by disabling **随机基址 (randomized base address)** under Project Properties → Linker → Advanced, so `hInstance` points at a fixed address and disassembly offsets are stable across runs. Two corrections to that claim:
+The notes begin by disabling **randomized base address** under Project Properties → Linker → Advanced, so `hInstance` points at a fixed address and disassembly offsets are stable across runs. Two corrections to that claim:
 
 - `0x00400000` is the default image base of a **32-bit (x86)** executable. On x64 the default is `0x0000000140000000`, and with ASLR enabled the base is randomized on both — a measured x64 run with ASLR on gave `0x00007FF6........`.
 - Disabling ASLR is a local debugging convenience, not a requirement for understanding `switch`. The relative structure of the dispatch code is the same; only the absolute addresses change.
@@ -105,8 +105,8 @@ The notes move `default` from the end of the switch to the middle, between cases
 The notes remove the `break` from `default` and feed the switch a value of 8, which no case handles. The output is two lines:
 
 ```text
-此程序参数超过8个
-此程序有5个参数
+This program has more than 8 arguments
+This program has 5 arguments
 ```
 
 Control reaches `default` because no case matches, then falls straight through into the `case 5` body because `default` had no `break`. I reproduced this: with cases 1–7 present, case 8 removed, `default` before `case 5`, and no `break` on `default`, an input of 8 printed exactly those two lines. Fallthrough is ordinary sequential execution after a jump; the labels do not create scopes or boundaries. Add `break` to `default` unless sharing the next arm's statements is deliberate, and mark deliberate fallthrough with a comment.

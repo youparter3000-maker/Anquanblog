@@ -8,9 +8,9 @@ status: published
 review: approved
 editorialVersion: 1
 publishedAt: "2026-12-14T15:20:00.000Z"
-updatedAt: "2026-12-16T17:25:00.000Z"
+updatedAt: "2026-12-20T09:06:55.000Z"
 sources:
-  - title: "算术数据的类型"
+  - title: "Types of Arithmetic Data"
     url: "https://zcnwvv3680b2.feishu.cn/wiki/Mv1GwxxyniVIx8knmckc7ZYcnzb"
     accessed: "2026-12-14"
 corrections:

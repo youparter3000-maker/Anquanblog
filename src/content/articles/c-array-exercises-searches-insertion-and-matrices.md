@@ -8,9 +8,9 @@ status: published
 review: approved
 editorialVersion: 1
 publishedAt: "2026-12-16T17:33:00.000Z"
-updatedAt: "2026-12-16T17:33:00.000Z"
+updatedAt: "2026-12-20T09:06:55.000Z"
 sources:
-  - title: "数组"
+  - title: "Arrays"
     url: "https://zcnwvv3680b2.feishu.cn/wiki/BtpnwZrLuipyV7kSU69cjEXMnSb"
     accessed: "2026-12-17"
 corrections: []
@@ -181,15 +181,15 @@ Exercises 13 and 15 are the same program with two different array sources. `IsCo
 ```c
 while (1)
 {
-    printf("输入猜的数字x:");
+    printf("Enter the guessed number x: ");
     int iX;
     scanf("%d", &iX);
     int iAlen = sizeof(iArray) / sizeof(iArray[0]);
     int iContain = IsContainNum(iArray, iAlen, iX);
     if (iContain < 0)
-        printf("不包含数字x:-1\n");
+        printf("Number not found: -1\n");
     else
-        printf("包含数字x,索引值是:%d\n", iContain);
+        printf("Number found at index: %d\n", iContain);
 }
 ```
 

@@ -8,9 +8,9 @@ status: published
 review: approved
 editorialVersion: 1
 publishedAt: "2026-12-17T13:49:00.000Z"
-updatedAt: "2026-12-17T13:49:00.000Z"
+updatedAt: "2026-12-20T09:06:55.000Z"
 sources:
-  - title: "复合数据类型"
+  - title: "Composite Data Types"
     url: "https://zcnwvv3680b2.feishu.cn/wiki/WQmmw4v1NigwofkMMpOc62m2nAb"
     accessed: "2026-12-17"
 corrections: []
@@ -58,10 +58,10 @@ struct Product {
     struct Date createDate;
 };
 
-struct Product p1 = {"轮胎", 500, "黑色", {2007, 5, 18}};
+struct Product p1 = {"tire", 500, "black", {2007, 5, 18}};
 ```
 
-A brace list initialises members in declaration order. Any member not explicitly initialised is zero-initialised, so `{"轮胎", 100, "黑色"}` leaves `createDate` as `{0, 0, 0}`. For strings in a `char` array, remember that the bytes plus the terminator must fit: `轮胎` is 6 UTF-8 bytes and needs 7 bytes in `cName[10]`.
+A brace list initialises members in declaration order. Any member not explicitly initialised is zero-initialised, so `{"tire", 100, "black"}` leaves `createDate` as `{0, 0, 0}`. For strings in a `char` array, remember that the bytes plus the terminator must fit: a name such as `naïve` is 6 UTF-8 bytes and needs 7 bytes in `cName[10]`.
 
 The notes then write:
 
@@ -87,9 +87,9 @@ The same brace-list rules apply. A partially initialised array leaves the remain
 
 ```c
 struct Product proArray[5] = {
-    {"轮胎", 100, "黑色"},
-    {"螺丝", 100, "白色"},
-    {"螺丝1", 100, "黑色"}
+    {"tire", 100, "black"},
+    {"screw", 100, "white"},
+    {"screw1", 100, "black"}
 };
 ```
 

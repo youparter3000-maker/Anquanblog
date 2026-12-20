@@ -8,9 +8,9 @@ status: published
 review: approved
 editorialVersion: 1
 publishedAt: "2026-12-17T14:44:00.000Z"
-updatedAt: "2026-12-17T14:44:00.000Z"
+updatedAt: "2026-12-20T09:06:55.000Z"
 sources:
-  - title: "内存中的数据,浮点编码"
+  - title: "Data in Memory and Floating-Point Encoding"
     url: "https://zcnwvv3680b2.feishu.cn/wiki/P6grwgSpNisXFBk75T5cnsesnYf"
     accessed: "2026-12-17"
 corrections: []
@@ -73,7 +73,7 @@ That prints `78 56 34 12` on this target and is portable in the sense that it sh
 
 ## Worksheet notes
 
-- **Random roll call**: the attachment gives the title "完善随机点名程序" with no code, so there is nothing to review. A corrected version needs `srand(time(NULL))` once, a bounded index from `rand()`, and a checked input loop.
+- **Random roll call**: the attachment gives the title "Improve the random roll-call program" with no code, so there is nothing to review. A corrected version needs `srand(time(NULL))` once, a bounded index from `rand()`, and a checked input loop.
 - **Viewing float memory**: the code prints addresses and `sizeof(float)` but never reads the bytes. Use the `unsigned char *` loop above, or `memcpy` into a `uint32_t`; the companion article shows both. The comment `float fMData = 3.25f; // 0x4050 ... why?` is answered there: 3.25 is `0x40500000`.
 - **ASCII table**: `printf("%4c", i)` prints control characters as control characters, including a NUL at `i == 0`. Print the number with `%4d` and the glyph with a separate field; filter out non-printable codes or use `isprint((unsigned char)i)` from `<ctype.h>`. A five-column layout is a display choice, not part of ASCII.
 

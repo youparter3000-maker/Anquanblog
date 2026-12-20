@@ -8,9 +8,9 @@ status: published
 review: approved
 editorialVersion: 1
 publishedAt: "2026-12-16T17:21:00.000Z"
-updatedAt: "2026-12-16T17:25:00.000Z"
+updatedAt: "2026-12-20T09:06:55.000Z"
 sources:
-  - title: "函数"
+  - title: "Functions"
     url: "https://zcnwvv3680b2.feishu.cn/wiki/PHjwwpls3imPYEkfK4cvIyXnIg"
     accessed: "2026-12-16"
 corrections:
@@ -22,7 +22,7 @@ A function is a named block of statements that another part of the program can c
 
 ## Why functions exist
 
-The source notes give one reason: copy-pasting the same statements in several places is code redundancy (the notes call it 代码冗余). Repetition hurts reading and maintenance. A function keeps the steps in one place, gives them a name, and lets each caller pass in the values that differ.
+The source notes give one reason: copy-pasting the same statements in several places is code redundancy (the notes call it code redundancy). Repetition hurts reading and maintenance. A function keeps the steps in one place, gives them a name, and lets each caller pass in the values that differ.
 
 The larger benefit is that the name becomes a contract. Callers see a signature and a description of what it does, not the loop or the branch inside. A bug in that loop is fixed once. A change to the algorithm does not touch the callers, as long as the contract holds.
 
@@ -40,7 +40,7 @@ return-type name(parameter-list)
 ```
 
 - The return type says what the call produces. Use `void` when nothing is returned.
-- The name follows the rules for identifiers. The notes suggest PascalCase (大驼峰), starting every word with a capital letter, as in `DrawRectangle`. The C standard does not require this. The C library uses lowercase names such as `printf` and `strlen`; many C codebases use `snake_case`; Windows headers use Hungarian prefixes such as `iCount`. Pick the convention of the codebase you are in.
+- The name follows the rules for identifiers. The notes suggest PascalCase, starting every word with a capital letter, as in `DrawRectangle`. The C standard does not require this. The C library uses lowercase names such as `printf` and `strlen`; many C codebases use `snake_case`; Windows headers use Hungarian prefixes such as `iCount`. Pick the convention of the codebase you are in.
 - The parameter list names the inputs and gives each a type. Each parameter is a new local variable, initialised from the argument the caller passes.
 - The body is a block. A function that returns a value should reach a `return` statement that supplies one. Reaching the `}` of a non-`void` function is not a constraint violation, and the compiler is not required to reject it; but if the caller then uses the return value, the behavior is undefined. Write the `return` on every path that returns a value.
 
@@ -50,7 +50,7 @@ A function cannot be defined inside another function. Nested definitions are a G
 
 ### Parameters and arguments
 
-A `parameter`, also called a formal parameter (形参), is the name in the function's own parameter list. An `argument`, or actual parameter (实参), is the value the caller writes in the call. In `Add(4, 6)`, `4` and `6` are arguments; in `int Add(int a, int b)`, `a` and `b` are parameters.
+A `parameter`, also called a formal parameter, is the name in the function's own parameter list. An `argument`, or actual parameter, is the value the caller writes in the call. In `Add(4, 6)`, `4` and `6` are arguments; in `int Add(int a, int b)`, `a` and `b` are parameters.
 
 The notes' `Add` has the wrong return type. It declares `void Add(int a, int b)`, computes `int iResult = a + b;`, and returns nothing, so the result is thrown away. That version compiles: a `void` function that falls off its end is valid. It simply cannot deliver a sum. A version that does what the name promises is:
 
@@ -199,14 +199,14 @@ void DrawRectangle(int height)
 
 The notes write `#inlude`. The directive is `#include`, and the misspelling fails to compile.
 
-Includes are nested. If `main.c` includes `a.h` and `a.h` includes `b.h`, then `main.c` sees the declarations in `b.h` as well. That is the transitive include (the notes call it 递进包含). It works, and it is also how accidental dependencies creep in. A header that needs a type from another header should include that header itself, so every file that includes the first one gets what it needs without relying on include order.
+Includes are nested. If `main.c` includes `a.h` and `a.h` includes `b.h`, then `main.c` sees the declarations in `b.h` as well. That is a transitive include. It works, and it is also how accidental dependencies creep in. A header that needs a type from another header should include that header itself, so every file that includes the first one gets what it needs without relying on include order.
 
 ## Kinds of functions
 
 The notes divide functions into three groups. They are not three kinds of function in the language; they are three places a function comes from.
 
-- **Programmer-defined functions** (自定义函数) are the ones you write, such as `Add` or `DrawRectangle`.
-- **Library functions** (库函数) come from the implementation's standard library, such as `printf`, `scanf`, `rand` and `time`. Their declarations are in standard headers: `<stdio.h>`, `<stdlib.h>`, `<time.h>`.
+- **Programmer-defined functions** are the ones you write, such as `Add` or `DrawRectangle`.
+- **Library functions** come from the implementation's standard library, such as `printf`, `scanf`, `rand` and `time`. Their declarations are in standard headers: `<stdio.h>`, `<stdlib.h>`, `<time.h>`.
 - **The entry point** `main` is special. The implementation calls it when the program starts, and its return value becomes the exit status.
 
 ### The entry point and the exit status
@@ -214,10 +214,10 @@ The notes divide functions into three groups. They are not three kinds of functi
 `main` returns an `int` to the operating system. In the Visual Studio console this shows up as:
 
 ```
-已退出，代码为 0 (0x0)
+The process exited with code 0 (0x0)
 ```
 
-If `main` returns `12`, the console reports `代码为 12 (0xc)`. The notes show `0x0` after `12`; that is wrong. The hexadecimal value in parentheses is the same number as the decimal one: `12` in decimal is `0xc` in hexadecimal. `0x0` only appears when the value is zero.
+If `main` returns `12`, the console reports `code 12 (0xc)`. The notes show `0x0` after `12`; that is wrong. The hexadecimal value in parentheses is the same number as the decimal one: `12` in decimal is `0xc` in hexadecimal. `0x0` only appears when the value is zero.
 
 The message is printed by the debugging host, not by the C runtime. It reports the process exit status, and the status is the value `main` returned or passed to `exit`. A status of 0 does not prove the program reached the closing brace of `main`; `return 0;` in the middle, or `exit(0)` from a called function, produces the same status. A non-zero status does not prove it stopped early either; `return 12;` at the end is a normal exit that tells the caller something went wrong. A crash, a call to `abort`, or a debugger stop usually shows up as a different status or as a message about the exception, not as a normal code. `EXIT_SUCCESS` and `EXIT_FAILURE` from `<stdlib.h>` are the portable names for the two conventions. Whether the window stays open after the program ends depends on how it was started: a console window opened for a double-clicked executable closes as soon as the process exits, while a window started from an existing terminal or from the debugger stays. That is a property of the host, not of the Debug or Release configuration.
 
@@ -292,7 +292,7 @@ int iRowNumber = 0;
 
 static void CommonDraw()
 {
-    printf("请输入你要打印的图形行数:");
+    printf("Enter the number of rows to print: ");
     scanf("%d", &iRowNumber);
 }
 ```
@@ -661,7 +661,7 @@ void CalCylinderVolume(float fR, float fHeight)
     float fPI = 3.14f;
     float fSqua = fPI * (fR * fR);
     float fSqua1 = fSqua * fHeight;
-    printf("圆柱的体积是：%f", fSqua1);
+    printf("The cylinder volume is: %f", fSqua1);
 }
 ```
 
