@@ -7,13 +7,15 @@ authorId: owner
 status: published
 review: approved
 editorialVersion: 1
-publishedAt: "2026-12-18T16:40:00.000Z"
-updatedAt: "2026-12-18T16:40:00.000Z"
+publishedAt: "2026-12-20T08:33:51.000Z"
+updatedAt: "2026-12-20T08:54:30.000Z"
 sources:
   - title: "分支和循环"
     url: "https://zcnwvv3680b2.feishu.cn/wiki/ZokEw4y6oina6dkTqhqcOXRdnEe"
     accessed: "2026-12-18"
 corrections:
+  - date: "2026-12-20"
+    note: "Corrected publishedAt: the initial value was entered two days early (18 Dec) instead of the actual publish time on 20 Dec."
   - date: "2026-12-18"
     note: "Clarified that argc includes the program name, so argc==1 means zero user arguments; stated the C integer-constant-expression rule for case labels instead of the source's jump-table-only rationale; added the C4716 missing-return and 20! overflow facts to the factorial exercise. Verified disassembly and outputs with MSVC 14.44 x86/x64."
 ---

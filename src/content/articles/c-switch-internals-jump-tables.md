@@ -7,13 +7,15 @@ authorId: owner
 status: published
 review: approved
 editorialVersion: 1
-publishedAt: "2026-12-18T16:45:00.000Z"
-updatedAt: "2026-12-18T16:45:00.000Z"
+publishedAt: "2026-12-20T08:33:51.000Z"
+updatedAt: "2026-12-20T08:54:30.000Z"
 sources:
   - title: "Switch case机制"
     url: "https://zcnwvv3680b2.feishu.cn/wiki/RClNwxYBYi41rvkBixgcdBCcn1d"
     accessed: "2026-12-18"
 corrections:
+  - date: "2026-12-20"
+    note: "Corrected publishedAt: the initial value was entered two days early (18 Dec) instead of the actual publish time on 20 Dec."
   - date: "2026-12-18"
     note: "Restated the 0x00400000 image base as x86-only (x64 default is 0x0000000140000000); filled the empty 'more than three cases' section with verified disassembly; clarified that a jump table is an optimization, not a language rule. Verified all dispatch patterns, case-table ordering and fallthrough with MSVC 14.44 x86 Debug."
 ---
