@@ -1,0 +1,11 @@
+---
+import { formatUtc } from "../lib/dates.mjs";
+
+interface Props {
+  iso: string;
+}
+
+const { iso } = Astro.props;
+---
+
+<time datetime={iso} data-local-date>{formatUtc(iso)}</time>

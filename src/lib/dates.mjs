@@ -1,8 +1,8 @@
-export function formatDate(iso) {
+export function formatUtc(iso) {
   return new Intl.DateTimeFormat("en-GB", {
     day: "numeric",
     month: "short",
     year: "numeric",
-    timeZone: "Asia/Shanghai",
+    timeZone: "UTC",
   }).format(new Date(iso));
 }

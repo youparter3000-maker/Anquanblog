@@ -1,5 +1,5 @@
 ---
-import { formatDate } from "../lib/dates.mjs";
+import LocalTime from "./LocalTime.astro";
 import { authorById, categoryBySlug } from "../lib/lookups";
 import { articlePath, authorPath, categoryPath } from "../lib/paths.mjs";
 
@@ -30,7 +30,7 @@ const { articles } = Astro.props as { articles: Row[] };
             {" · "}
             <a href={categoryPath(article.data.category)}>{categoryBySlug(article.data.category).name}</a>
             {" · "}
-            <time datetime={article.data.publishedAt}>{formatDate(article.data.publishedAt)}</time>
+            <LocalTime iso={article.data.publishedAt} />
           </p>
         </li>
       ))}
