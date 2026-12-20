@@ -1,0 +1,21 @@
+---
+import Base from "../layouts/Base.astro";
+import { collectionGraph } from "../lib/schema.mjs";
+import { titled } from "../lib/paths.mjs";
+
+const title = titled("Contact");
+const description = "How to reach the author about an article, a correction, or a question.";
+---
+
+<Base title={title} description={description} pathname="/contact/" jsonLd={collectionGraph({ name: "Contact", description, path: "/contact/" })}>
+  <h1>Contact</h1>
+  <div class="content">
+    <p>
+      The fastest way to reach me is the <a href="https://github.com/youparter3000-maker/Anquanblog/issues">site's GitHub issue tracker</a>.
+      Open an issue to report a mistake, ask a question, or suggest a topic. Issues are public, so please leave personal information out of your message.
+    </p>
+    <p>
+      For a factual error in a published article, the article's <a href="/corrections/">corrections</a> section is the public record of what changed and when.
+    </p>
+  </div>
+</Base>

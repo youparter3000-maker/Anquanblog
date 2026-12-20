@@ -96,6 +96,7 @@ function navCurrent(href: string) {
             ))
           }
           <li><a href="/about/" aria-current={navCurrent("/about/")}>About</a></li>
+          <li><a href="/contact/" aria-current={navCurrent("/contact/")}>Contact</a></li>
           <li><a href="/corrections/" aria-current={navCurrent("/corrections/")}>Corrections</a></li>
           <li><a href="/rss.xml" aria-current={navCurrent("/rss.xml")}>RSS</a></li>
         </ul>
@@ -109,6 +110,7 @@ function navCurrent(href: string) {
     <footer class="site-footer">
       <p class="footer-links">
         <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
         <a href="/corrections/">Corrections</a>
         <a href="/privacy/" aria-current={navCurrent("/privacy/")}>Privacy Policy</a>
         <a href="/rss.xml">RSS</a>
