@@ -1,6 +1,6 @@
 ---
 title: "C Characters and Strings: Encoding, Portability, and Safe Handling"
-description: "Unaligned reads, MSVC's rand LCG, NUL-terminated vs length-prefixed strings, ASCII and Unicode, removed gets, strcmp, and two corrected string exercises."
+description: "Unaligned reads, MSVC's rand LCG, NUL-terminated vs length-prefixed strings, ASCII, Unicode, TCHAR, removed gets, strcmp, and two corrected string exercises."
 slug: c-characters-strings-and-encoding
 category: c-basics
 authorId: owner
@@ -8,7 +8,7 @@ status: published
 review: approved
 editorialVersion: 1
 publishedAt: "2026-12-23T16:16:38.000Z"
-updatedAt: "2026-12-23T16:16:38.000Z"
+updatedAt: "2026-12-23T16:22:32.000Z"
 sources:
   - title: "Characters and Strings"
     url: "https://zcnwvv3680b2.feishu.cn/wiki/JPoowgEgzip2RYkiFH7cGojjnMb"
@@ -131,6 +131,37 @@ int main(void)
 Two corrections to the source snippet: `wchar_t s = L"dsd";` is a type error — a string literal cannot initialize a single `wchar_t`; use `const wchar_t *s` or `wchar_t s[]`. And "wpr" is `wprintf`, which expects a wide format string `L"..."`. Do not mix `printf`/`puts` and `wprintf` on the same stream: each stream has one orientation (byte or wide), fixed by the first operation, and mixing them is undefined behavior. On Windows, printing non-ASCII wide characters to a console also requires configuring the console code page (`SetConsoleOutputCP`) or writing UTF-16 directly with `WriteConsoleW`; `setlocale` alone does not make the console render them.
 
 **Newlines are `\n`, and `\r\n` is a text-mode translation.** `\r` is carriage return (0x0D, move column to start of line) and `\n` is line feed (0x0A, advance one line); the pair comes from teletype and telegraph machines. In C text mode, Windows automatically translates `\n` on output into `\r\n` and back on input, while Unix-like systems use `\n` only. So writing `"\r\n"` to a Windows text stream produces `\r\r\n`. The portable rule is to write `"\n"` and let the runtime handle the ending; switch the stream to binary mode (`"wb"` / `"rb"`) only when you need exact bytes.
+
+## `TCHAR` and generic-text mappings
+
+The source note's spreadsheet is Microsoft's `<tchar.h>` **generic-text mapping** table: a set of macros that select a byte, multibyte, or wide-character type and function at compile time, depending on which of `_UNICODE` and `_MBCS` are defined.
+
+| `TCHAR.H` routine | `_UNICODE` & `_MBCS` not defined (SBCS / ASCII) | `_MBCS` defined (ASCII + extension code pages) | `_UNICODE` defined (Unicode) |
+| --- | --- | --- | --- |
+| `TCHAR` type | `char` | `char` | `wchar_t` |
+| `_tprintf` | `printf` | `printf` | `wprintf` |
+
+The first column header in the note ("Unicode and ASCII undefined / ASCII, ASC extension codes / Unicode defined") describes what `TCHAR` resolves to in each build: a single `char` for plain ASCII, a `char` interpreted through the current multibyte code page under `_MBCS`, and a `wchar_t` (UTF-16 on Windows) under `_UNICODE`. `_tprintf` follows the same choice, expanding to `printf` in the first two builds and `wprintf` in the `_UNICODE` build. The same pattern covers the whole `_tcs*` family (`_tcslen` → `strlen` / `_mbstrlen` / `wcslen`, `_tcscpy` → `strcpy` / `_mbscpy` / `wcscpy`) and the `_T()` / `_TEXT()` macros that prefix a literal with `L` only in a Unicode build:
+
+```c
+#include <tchar.h>
+#include <locale.h>
+
+int main(void)
+{
+    setlocale(LC_ALL, "");
+    TCHAR msg[] = _TEXT("Hello");   /* "Hello" or L"Hello" by build */
+    _tprintf(_TEXT("%s\n"), msg);   /* printf or wprintf by build */
+    return 0;
+}
+```
+
+Four things the table does not say on its own:
+
+- **`<tchar.h>` is a Microsoft extension, not ISO C.** It does not exist on Linux or macOS. Code that depends on `TCHAR` / `_tprintf` is Windows-only; portable code picks `char` vs `wchar_t` (or UTF-8 `char`) explicitly.
+- **`_UNICODE` and `_MBCS` must not both be defined.** They select mutually exclusive character models; defining both is a configuration error. With neither defined, the build is single-byte ASCII/SBCS.
+- **`_UNICODE` (CRT) and `UNICODE` (Win32 API) are distinct macros.** The former switches the C runtime's `tchar.h` mappings; the latter switches the `A`/`W` suffixes in `windows.h` (`MessageBoxA` vs `MessageBoxW`). To make both the CRT and Win32 calls wide-character, define both — Visual Studio project settings normally do this together.
+- **`_MBCS` is effectively deprecated** for new Windows code. Because it depends on a system code page, it cannot represent all Unicode characters at once. Modern Windows applications target Unicode directly (UTF-16 via `wchar_t`, or UTF-8 with a UTF-8 code page / wide API conversion), which is why the `_UNICODE` → `wprintf` column is the one that matters today. Note also that `_tprintf` in a `_UNICODE` build is `wprintf`, so the `setlocale` and byte/wide stream-orientation rules above apply to it directly.
 
 ## `gets` was removed, not replaced by a portable `gets_s`
 
