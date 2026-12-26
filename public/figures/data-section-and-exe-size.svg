@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="470" viewBox="0 0 880 470" role="img">
+<title>Static data classification and measured exe sizes</title>
+<rect width="100%" height="100%" fill="#f6f3ec"/>
+<defs>
+  <marker id="arrow2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+    <path d="M 0 0 L 8 3 L 0 6 Z" fill="#083845"/>
+  </marker>
+</defs>
+<g font-family="Palatino, Georgia, serif" fill="#1b1915">
+  <text x="28" y="34" font-size="19">Static data: what is stored in the exe, and what is only sized</text>
+</g>
+
+<!-- classification -->
+<rect x="28" y="60" width="210" height="46" rx="4" fill="#ead9a8" stroke="#d5cdbf"/>
+<text x="42" y="82" font-family="Palatino, Georgia, serif" font-size="13">Static storage duration</text>
+<text x="42" y="99" font-family="ui-monospace, monospace" font-size="11" fill="#3f3a33">globals + static locals</text>
+
+<path d="M 238 83 C 278 83, 278 68, 312 68" fill="none" stroke="#083845" stroke-width="1.6" marker-end="url(#arrow2)"/>
+<path d="M 238 83 C 278 83, 278 146, 312 146" fill="none" stroke="#083845" stroke-width="1.6" marker-end="url(#arrow2)"/>
+
+<rect x="314" y="46" width="240" height="44" rx="4" fill="#ffffff" stroke="#d5cdbf"/>
+<text x="326" y="65" font-family="Palatino, Georgia, serif" font-size="13">has non-zero initial values</text>
+<text x="326" y="82" font-family="ui-monospace, monospace" font-size="11" fill="#3f3a33">initial values stored in file</text>
+
+<rect x="314" y="124" width="240" height="44" rx="4" fill="#ffffff" stroke="#d5cdbf"/>
+<text x="326" y="143" font-family="Palatino, Georgia, serif" font-size="13">zero / no initializer</text>
+<text x="326" y="160" font-family="ui-monospace, monospace" font-size="11" fill="#3f3a33">size only; loader zero-fills</text>
+
+<path d="M 554 68 C 584 68, 584 56, 610 56" fill="none" stroke="#083845" stroke-width="1.6" marker-end="url(#arrow2)"/>
+<path d="M 554 68 C 584 68, 584 100, 610 100" fill="none" stroke="#083845" stroke-width="1.6" marker-end="url(#arrow2)"/>
+
+<rect x="612" y="36" width="242" height="36" rx="4" fill="#efeae0" stroke="#d5cdbf"/>
+<text x="624" y="58" font-family="ui-monospace, monospace" font-size="12" fill="#1b1915">.rdata  const, literals (r--)</text>
+<rect x="612" y="82" width="242" height="36" rx="4" fill="#efeae0" stroke="#d5cdbf"/>
+<text x="624" y="104" font-family="ui-monospace, monospace" font-size="12" fill="#1b1915">.data   writable vars (rw-)</text>
+
+<path d="M 554 146 C 584 146, 584 146, 610 146" fill="none" stroke="#083845" stroke-width="1.6" marker-end="url(#arrow2)"/>
+<rect x="612" y="128" width="242" height="36" rx="4" fill="#efeae0" stroke="#d5cdbf"/>
+<text x="624" y="150" font-family="ui-monospace, monospace" font-size="12" fill="#1b1915">.bss    zero-filled (rw-)</text>
+
+<!-- measured sizes -->
+<text x="28" y="222" font-family="Palatino, Georgia, serif" font-size="16">Measured proTest.exe size (VC6.0, Win32 Debug)</text>
+<text x="28" y="242" font-family="Palatino, Georgia, serif" font-size="12" fill="#3f3a33">Same program, one large global int array, three initializers:</text>
+
+<!-- scale: 0 to 1200 KB -> 660 px, x0=210 -->
+<line x1="210" y1="262" x2="210" y2="410" stroke="#d5cdbf"/>
+<text x="200" y="286" text-anchor="end" font-family="ui-monospace, monospace" font-size="12" fill="#1b1915">no initializer</text>
+<rect x="210" y="270" width="93" height="26" rx="2" fill="#083845"/>
+<text x="311" y="288" font-family="ui-monospace, monospace" font-size="12" fill="#1b1915">169 KB</text>
+
+<text x="200" y="328" text-anchor="end" font-family="ui-monospace, monospace" font-size="12" fill="#1b1915">= {0}</text>
+<rect x="210" y="312" width="95" height="26" rx="2" fill="#083845"/>
+<text x="313" y="330" font-family="ui-monospace, monospace" font-size="12" fill="#1b1915">173 KB</text>
+
+<text x="200" y="370" text-anchor="end" font-family="ui-monospace, monospace" font-size="12" fill="#1b1915">= {1}</text>
+<rect x="210" y="354" width="612" height="26" rx="2" fill="#ead9a8" stroke="#d5cdbf"/>
+<text x="810" y="372" text-anchor="end" font-family="ui-monospace, monospace" font-size="12" fill="#1b1915">1,113 KB</text>
+
+<text x="28" y="432" font-family="Palatino, Georgia, serif" font-size="12" fill="#3f3a33">Bar length is proportional to size. All-zero initializer behaves like zero-initialized data under MSVC:</text>
+<text x="28" y="450" font-family="Palatino, Georgia, serif" font-size="12" fill="#3f3a33">no array bytes are written into the file, while a non-zero initializer forces them into it.</text>
+</svg>

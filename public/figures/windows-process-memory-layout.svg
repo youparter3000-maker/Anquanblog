@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="540" viewBox="0 0 880 540" role="img">
+<title>32-bit x86 Windows process address space and a zoomed-in module</title>
+<rect width="100%" height="100%" fill="#f6f3ec"/>
+<g font-family="Palatino, Georgia, serif" fill="#1b1915">
+  <text x="28" y="34" font-size="19">32-bit x86 Windows: 4 GiB address space and one module's segments</text>
+  <text x="28" y="56" font-size="13" fill="#3f3a33">Default 2 GiB / 2 GiB split; the left bar is virtual memory, not physical RAM.</text>
+</g>
+
+<!-- Address space bar -->
+<g font-family="ui-monospace, monospace" font-size="11" fill="#3f3a33">
+  <text x="28" y="94">0x00000000</text>
+  <text x="28" y="150">0x00010000</text>
+  <text x="28" y="288">0x80000000</text>
+  <text x="28" y="470">0xFFFFFFFF</text>
+</g>
+<rect x="132" y="84" width="112" height="390" rx="3" fill="#efeae0" stroke="#d5cdbf"/>
+<!-- guard 64 KiB -->
+<rect x="132" y="84" width="112" height="24" fill="#ead9a8" stroke="#d5cdbf"/>
+<text x="142" y="100" font-family="ui-monospace, monospace" font-size="10" fill="#1b1915">64 KiB guard</text>
+<!-- user space -->
+<rect x="132" y="108" width="112" height="156" fill="#ffffff" stroke="#d5cdbf"/>
+<text x="188" y="178" text-anchor="middle" font-family="Palatino, Georgia, serif" font-size="14" fill="#083845">User space</text>
+<text x="188" y="198" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#3f3a33">2 GiB</text>
+<text x="188" y="216" text-anchor="middle" font-family="Palatino, Georgia, serif" font-size="11" fill="#3f3a33">private per process</text>
+<!-- kernel space -->
+<rect x="132" y="264" width="112" height="210" fill="#083845"/>
+<text x="188" y="356" text-anchor="middle" font-family="Palatino, Georgia, serif" font-size="14" fill="#f6f3ec">Kernel space</text>
+<text x="188" y="376" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#ead9a8">2 GiB</text>
+<text x="188" y="394" text-anchor="middle" font-family="Palatino, Georgia, serif" font-size="11" fill="#ead9a8">shared, Ring 0</text>
+<text x="188" y="412" text-anchor="middle" font-family="Palatino, Georgia, serif" font-size="11" fill="#ead9a8">ntoskrnl, drivers</text>
+
+<!-- zoom arrow -->
+<path d="M 250 180 C 300 180, 300 210, 348 210" fill="none" stroke="#083845" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="278" y="196" font-family="Palatino, Georgia, serif" font-size="11" fill="#3f3a33">zoom in</text>
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+    <path d="M 0 0 L 8 3 L 0 6 Z" fill="#083845"/>
+  </marker>
+</defs>
+
+<!-- zoomed module -->
+<text x="360" y="100" font-family="Palatino, Georgia, serif" font-size="14" fill="#083845">One process: main module + DLLs</text>
+<rect x="360" y="114" width="240" height="34" rx="3" fill="#ead9a8" stroke="#d5cdbf"/>
+<text x="374" y="136" font-family="ui-monospace, monospace" font-size="12" fill="#1b1915">code   .text      r-e</text>
+
+<rect x="360" y="152" width="240" height="34" rx="3" fill="#ffffff" stroke="#d5cdbf"/>
+<text x="374" y="174" font-family="ui-monospace, monospace" font-size="12" fill="#1b1915">data   .data/.bss  rw-</text>
+
+<rect x="360" y="190" width="240" height="34" rx="3" fill="#ffffff" stroke="#d5cdbf"/>
+<text x="374" y="212" font-family="ui-monospace, monospace" font-size="12" fill="#1b1915">heap              rw-</text>
+
+<rect x="360" y="228" width="240" height="34" rx="3" fill="#ffffff" stroke="#d5cdbf"/>
+<text x="374" y="250" font-family="ui-monospace, monospace" font-size="12" fill="#1b1915">stack             rw-</text>
+
+<!-- data split -->
+<path d="M 604 169 C 636 169, 636 146, 666 146" fill="none" stroke="#083845" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 604 169 C 636 169, 636 210, 666 210" fill="none" stroke="#083845" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="668" y="128" width="186" height="36" rx="3" fill="#efeae0" stroke="#d5cdbf"/>
+<text x="678" y="150" font-family="Palatino, Georgia, serif" font-size="12" fill="#1b1915">initialized (non-zero)</text>
+<rect x="668" y="192" width="186" height="36" rx="3" fill="#efeae0" stroke="#d5cdbf"/>
+<text x="678" y="214" font-family="Palatino, Georgia, serif" font-size="12" fill="#1b1915">zero / uninitialized</text>
+
+<!-- wres legend -->
+<rect x="360" y="292" width="494" height="120" rx="4" fill="#efeae0" stroke="#d5cdbf"/>
+<text x="376" y="316" font-family="ui-monospace, monospace" font-size="13" fill="#083845">wres protection flags (WinHex view)</text>
+<text x="376" y="340" font-family="ui-monospace, monospace" font-size="12" fill="#1b1915">w  writable      r  readable</text>
+<text x="376" y="362" font-family="ui-monospace, monospace" font-size="12" fill="#1b1915">e  executable    s  shared</text>
+<text x="376" y="390" font-family="Palatino, Georgia, serif" font-size="12" fill="#3f3a33">PE sections use names such as .text, .rdata, .data, .bss;</text>
+<text x="376" y="406" font-family="Palatino, Georgia, serif" font-size="12" fill="#3f3a33">a section's flags decide its protection, not its name.</text>
+
+<text x="28" y="506" font-family="Palatino, Georgia, serif" font-size="12" fill="#3f3a33">/3GB (increaseuserva=3072) moves the split to 0xC0000000 for large-address-aware processes.</text>
+<text x="28" y="524" font-family="Palatino, Georgia, serif" font-size="12" fill="#3f3a33">64-bit Windows does not use this 2 GiB / 2 GiB layout.</text>
+</svg>
