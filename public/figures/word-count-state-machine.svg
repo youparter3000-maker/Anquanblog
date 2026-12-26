@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="420" viewBox="0 0 880 420" role="img">
+<title>State machine for counting whitespace-separated words</title>
+<rect width="100%" height="100%" fill="#f6f3ec"/>
+<defs>
+  <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+    <path d="M 0 0 L 8 3 L 0 6 Z" fill="#083845"/>
+  </marker>
+</defs>
+<g font-family="Palatino, Georgia, serif" fill="#1b1915">
+  <text x="28" y="34" font-size="19">Counting words as a two-state machine</text>
+  <text x="28" y="56" font-size="12" fill="#3f3a33">A word is counted on the transition from separator to non-separator, not on every character.</text>
+</g>
+
+<!-- OUT_OF_WORD state -->
+<rect x="46" y="98" width="220" height="76" rx="8" fill="#ead9a8" stroke="#d5cdbf"/>
+<text x="64" y="124" font-family="Palatino, Georgia, serif" font-size="15">OUT_OF_WORD</text>
+<text x="64" y="145" font-family="ui-monospace, monospace" font-size="11" fill="#3f3a33">isSplit == 1</text>
+<text x="64" y="162" font-family="ui-monospace, monospace" font-size="11" fill="#3f3a33">last char was space</text>
+
+<!-- IN_WORD state -->
+<rect x="614" y="98" width="220" height="76" rx="8" fill="#efeae0" stroke="#d5cdbf"/>
+<text x="632" y="124" font-family="Palatino, Georgia, serif" font-size="15">IN_WORD</text>
+<text x="632" y="145" font-family="ui-monospace, monospace" font-size="11" fill="#3f3a33">isSplit == 0</text>
+<text x="632" y="162" font-family="ui-monospace, monospace" font-size="11" fill="#3f3a33">inside a word</text>
+
+<!-- top transition: OUT -> IN -->
+<path d="M 266 124 C 360 78, 520 78, 614 124" fill="none" stroke="#083845" stroke-width="1.8" marker-end="url(#arr)"/>
+<rect x="320" y="76" width="240" height="32" rx="4" fill="#ffffff" stroke="#d5cdbf"/>
+<text x="332" y="96" font-family="ui-monospace, monospace" font-size="11" fill="#1b1915">non-space: nWordCount++, isSplit = 0</text>
+
+<!-- bottom transition: IN -> OUT -->
+<path d="M 614 150 C 520 212, 360 212, 266 150" fill="none" stroke="#083845" stroke-width="1.8" marker-end="url(#arr)"/>
+<rect x="336" y="196" width="208" height="30" rx="4" fill="#ffffff" stroke="#d5cdbf"/>
+<text x="348" y="215" font-family="ui-monospace, monospace" font-size="11" fill="#1b1915">space: isSplit = 1</text>
+
+<!-- self loops -->
+<path d="M 90 98 C 90 62, 220 62, 220 98" fill="none" stroke="#3f3a33" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="112" y="72" font-family="ui-monospace, monospace" font-size="10" fill="#3f3a33">space: stay</text>
+<path d="M 660 98 C 660 62, 790 62, 790 98" fill="none" stroke="#3f3a33" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="682" y="72" font-family="ui-monospace, monospace" font-size="10" fill="#3f3a33">non-space: stay</text>
+
+<!-- trace -->
+<text x="28" y="268" font-family="Palatino, Georgia, serif" font-size="14">Trace on the sample string</text>
+<rect x="28" y="282" width="824" height="52" rx="4" fill="#ffffff" stroke="#d5cdbf"/>
+<text x="44" y="304" font-family="monospace" font-size="14" fill="#1b1915">"I   Love   Hello  Name C C++"</text>
+<g font-family="monospace" font-size="12" fill="#083845">
+  <text x="52" y="324">^</text>
+  <text x="86" y="324">^</text>
+  <text x="145" y="324">^</text>
+  <text x="204" y="324">^</text>
+  <text x="246" y="324">^</text>
+  <text x="262" y="324">^</text>
+</g>
+<text x="330" y="324" font-family="ui-monospace, monospace" font-size="11" fill="#3f3a33">6 word starts (I, Love, Hello, Name, C, C++)</text>
+
+<rect x="28" y="352" width="824" height="44" rx="4" fill="#efeae0" stroke="#d5cdbf"/>
+<text x="44" y="370" font-family="ui-monospace, monospace" font-size="11" fill="#1b1915">isSplit starts at 1, so a string beginning with a non-space still counts its first word.</text>
+<text x="44" y="387" font-family="ui-monospace, monospace" font-size="11" fill="#3f3a33">Use isspace((unsigned char)s[i]) and %zu for size_t instead of ' ' and %d.</text>
+</svg>
