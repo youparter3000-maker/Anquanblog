@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="440" viewBox="0 0 880 440" role="img">
+<title>Static initialization timeline in MSVC C and C++</title>
+<rect width="100%" height="100%" fill="#f6f3ec"/>
+<defs>
+  <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+    <path d="M 0 0 L 8 3 L 0 6 Z" fill="#083845"/>
+  </marker>
+</defs>
+<g font-family="Palatino, Georgia, serif" fill="#1b1915">
+  <text x="28" y="34" font-size="19">When does a static object get its value?</text>
+  <text x="28" y="56" font-size="12" fill="#3f3a33">C: constant initializer only. C++: constant or dynamic initializer, evaluated before main.</text>
+</g>
+
+<!-- four stages -->
+<rect x="28" y="84" width="190" height="76" rx="6" fill="#ead9a8" stroke="#d5cdbf"/>
+<text x="42" y="108" font-family="Palatino, Georgia, serif" font-size="14">1. Compile / link</text>
+<text x="42" y="129" font-family="ui-monospace, monospace" font-size="11" fill="#3f3a33">constant bytes written</text>
+<text x="42" y="147" font-family="ui-monospace, monospace" font-size="11" fill="#3f3a33">into .data / .rdata</text>
+
+<rect x="242" y="84" width="190" height="76" rx="6" fill="#efeae0" stroke="#d5cdbf"/>
+<text x="256" y="108" font-family="Palatino, Georgia, serif" font-size="14">2. Loader maps exe</text>
+<text x="256" y="129" font-family="ui-monospace, monospace" font-size="11" fill="#3f3a33">.data copied from file</text>
+<text x="256" y="147" font-family="ui-monospace, monospace" font-size="11" fill="#3f3a33">.bss zero-filled</text>
+
+<rect x="456" y="84" width="190" height="76" rx="6" fill="#ffffff" stroke="#d5cdbf"/>
+<text x="470" y="108" font-family="Palatino, Georgia, serif" font-size="14">3. CRT _cinit()</text>
+<text x="470" y="129" font-family="ui-monospace, monospace" font-size="11" fill="#3f3a33">_fpinit, _initterm,</text>
+<text x="470" y="147" font-family="ui-monospace, monospace" font-size="11" fill="#3f3a33">dynamic initializers</text>
+
+<rect x="670" y="84" width="182" height="76" rx="6" fill="#ead9a8" stroke="#d5cdbf"/>
+<text x="684" y="108" font-family="Palatino, Georgia, serif" font-size="14">4. main()</text>
+<text x="684" y="129" font-family="ui-monospace, monospace" font-size="11" fill="#3f3a33">all static objects</text>
+<text x="684" y="147" font-family="ui-monospace, monospace" font-size="11" fill="#3f3a33">hold initial values</text>
+
+<path d="M 218 122 L 242 122" fill="none" stroke="#083845" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M 432 122 L 456 122" fill="none" stroke="#083845" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M 646 122 L 670 122" fill="none" stroke="#083845" stroke-width="1.6" marker-end="url(#arr)"/>
+
+<!-- three storage tracks -->
+<text x="28" y="198" font-family="Palatino, Georgia, serif" font-size="14">Where the bytes come from</text>
+
+<rect x="28" y="210" width="824" height="44" rx="4" fill="#ffffff" stroke="#d5cdbf"/>
+<text x="42" y="230" font-family="ui-monospace, monospace" font-size="12" fill="#083845">.data / .rdata</text>
+<text x="42" y="246" font-family="ui-monospace, monospace" font-size="11" fill="#3f3a33">static int nTest = 100;   -> 64 00 00 00 in the exe; no instructions in add()</text>
+
+<rect x="28" y="262" width="824" height="44" rx="4" fill="#ffffff" stroke="#d5cdbf"/>
+<text x="42" y="282" font-family="ui-monospace, monospace" font-size="12" fill="#083845">.bss (zero-fill)</text>
+<text x="42" y="298" font-family="ui-monospace, monospace" font-size="11" fill="#3f3a33">static int g_nTest3;      -> size recorded only, zeroed by loader</text>
+
+<rect x="28" y="314" width="824" height="44" rx="4" fill="#ffffff" stroke="#d5cdbf"/>
+<text x="42" y="334" font-family="ui-monospace, monospace" font-size="12" fill="#083845">C++ dynamic init</text>
+<text x="42" y="350" font-family="ui-monospace, monospace" font-size="11" fill="#3f3a33">static int T = y;         -> guard check in fun(), initializer called on first entry</text>
+
+<!-- guard bitmask -->
+<rect x="28" y="374" width="824" height="48" rx="4" fill="#efeae0" stroke="#d5cdbf"/>
+<text x="42" y="394" font-family="ui-monospace, monospace" font-size="12" fill="#083845">VC6.0 guard bitmask</text>
+<text x="42" y="412" font-family="ui-monospace, monospace" font-size="11" fill="#3f3a33">1 bit per static local; 8 bits per byte, aligned to a 4-byte slot. No lock: two threads can both pass the guard.</text>
+<rect x="710" y="385" width="126" height="26" rx="3" fill="#ffffff" stroke="#083845"/>
+<text x="722" y="403" font-family="ui-monospace, monospace" font-size="12" fill="#083845">03 00 00 00</text>
+</svg>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="430" viewBox="0 0 880 430" role="img">
+<title>x86 __cdecl argument layout, caller cleanup, and stack reuse</title>
+<rect width="100%" height="100%" fill="#f6f3ec"/>
+<defs>
+  <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+    <path d="M 0 0 L 8 3 L 0 6 Z" fill="#083845"/>
+  </marker>
+</defs>
+<g font-family="Palatino, Georgia, serif" fill="#1b1915">
+  <text x="28" y="34" font-size="19">__cdecl on x86: the caller pushes, the caller cleans</text>
+  <text x="28" y="56" font-size="12" fill="#3f3a33">Arguments are pushed right to left; ESP grows back after the call and the freed bytes are reused.</text>
+</g>
+
+<!-- stack column -->
+<text x="28" y="94" font-family="ui-monospace, monospace" font-size="12" fill="#3f3a33">high address</text>
+<rect x="28" y="104" width="330" height="36" rx="3" fill="#ead9a8" stroke="#d5cdbf"/>
+<text x="42" y="127" font-family="ui-monospace, monospace" font-size="12">[ebp+16]  300  (12Ch)   push 12Ch</text>
+
+<rect x="28" y="144" width="330" height="36" rx="3" fill="#ead9a8" stroke="#d5cdbf"/>
+<text x="42" y="167" font-family="ui-monospace, monospace" font-size="12">[ebp+12]  200  (0C8h)   push 0C8h</text>
+
+<rect x="28" y="184" width="330" height="36" rx="3" fill="#ead9a8" stroke="#d5cdbf"/>
+<text x="42" y="207" font-family="ui-monospace, monospace" font-size="12">[ebp+8]   100  (64h)    push 64h</text>
+
+<rect x="28" y="224" width="330" height="36" rx="3" fill="#ffffff" stroke="#d5cdbf"/>
+<text x="42" y="247" font-family="ui-monospace, monospace" font-size="12">return address          call @ILT+0(_add)</text>
+
+<rect x="28" y="264" width="330" height="36" rx="3" fill="#efeae0" stroke="#d5cdbf"/>
+<text x="42" y="287" font-family="ui-monospace, monospace" font-size="12">[ebp]     saved EBP      prologue</text>
+
+<rect x="28" y="304" width="330" height="36" rx="3" fill="#efeae0" stroke="#d5cdbf"/>
+<text x="42" y="327" font-family="ui-monospace, monospace" font-size="12">[ebp-4]   local nTest    mov ...,64h</text>
+<text x="28" y="366" font-family="ui-monospace, monospace" font-size="12" fill="#3f3a33">low address / ESP</text>
+
+<!-- right hand code and reuse -->
+<rect x="396" y="94" width="456" height="118" rx="6" fill="#ffffff" stroke="#d5cdbf"/>
+<text x="412" y="118" font-family="Palatino, Georgia, serif" font-size="14">Caller-side cleanup</text>
+<text x="412" y="143" font-family="ui-monospace, monospace" font-size="12" fill="#083845">push  12Ch</text>
+<text x="412" y="162" font-family="ui-monospace, monospace" font-size="12" fill="#083845">push  0C8h</text>
+<text x="412" y="181" font-family="ui-monospace, monospace" font-size="12" fill="#083845">push  64h</text>
+<text x="412" y="200" font-family="ui-monospace, monospace" font-size="12" fill="#1b1915">call  fooTest        ; 3 args = 0Ch</text>
+
+<rect x="396" y="222" width="456" height="60" rx="6" fill="#ead9a8" stroke="#d5cdbf"/>
+<text x="412" y="246" font-family="ui-monospace, monospace" font-size="12" fill="#083845">add   esp,0Ch        ; caller removes 12 bytes</text>
+<text x="412" y="268" font-family="ui-monospace, monospace" font-size="11" fill="#3f3a33">For add(100,200): add esp,8. __stdcall instead uses ret 8 in the callee.</text>
+
+<rect x="396" y="296" width="456" height="114" rx="6" fill="#efeae0" stroke="#d5cdbf"/>
+<text x="412" y="320" font-family="Palatino, Georgia, serif" font-size="14">Stack-space reuse</text>
+<text x="412" y="344" font-family="ui-monospace, monospace" font-size="11" fill="#3f3a33">0x0019FE80: CC CC CC ...   (int 3 debug fill)</text>
+<text x="412" y="364" font-family="ui-monospace, monospace" font-size="11" fill="#3f3a33">0x0019FED8: 64 00 00 00  C8 00 00 00  2C 01 00 00</text>
+<text x="412" y="384" font-family="ui-monospace, monospace" font-size="11" fill="#3f3a33">100, 200, 300 — overwritten verbatim by the next call.</text>
+<text x="412" y="402" font-family="ui-monospace, monospace" font-size="11" fill="#3f3a33">The stack is not wiped on return; a dead frame's bytes persist.</text>
+
+<path d="M 358 160 L 396 160" fill="none" stroke="#083845" stroke-width="1.6" marker-end="url(#arr)"/>
+</svg>
