@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="430" viewBox="0 0 880 430" role="img">
+<title>VC6.0 preprocessor options, /D macros, and PDB output</title>
+<rect width="100%" height="100%" fill="#f6f3ec"/>
+<defs>
+  <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+    <path d="M 0 0 L 8 3 L 0 6 Z" fill="#083845"/>
+  </marker>
+</defs>
+<g font-family="Palatino, Georgia, serif" fill="#1b1915">
+  <text x="28" y="34" font-size="19">Three build actions in VC6.0 / MSVC</text>
+  <text x="28" y="56" font-size="12" fill="#3f3a33">Project → Settings → C/C++ → General feeds /D and /P into the compiler; F7 also invokes the linker.</text>
+</g>
+
+<!-- action rows -->
+<rect x="28" y="84" width="210" height="60" rx="6" fill="#ead9a8" stroke="#d5cdbf"/>
+<text x="42" y="109" font-family="ui-monospace, monospace" font-size="13" fill="#083845">Ctrl+F7</text>
+<text x="42" y="130" font-family="ui-monospace, monospace" font-size="11" fill="#3f3a33">compile current file only</text>
+
+<rect x="272" y="84" width="210" height="60" rx="6" fill="#ead9a8" stroke="#d5cdbf"/>
+<text x="286" y="109" font-family="ui-monospace, monospace" font-size="13" fill="#083845">/P  (+ /Fi&lt;file&gt;)</text>
+<text x="286" y="130" font-family="ui-monospace, monospace" font-size="11" fill="#3f3a33">preprocess only</text>
+
+<rect x="516" y="84" width="336" height="60" rx="6" fill="#ead9a8" stroke="#d5cdbf"/>
+<text x="530" y="109" font-family="ui-monospace, monospace" font-size="13" fill="#083845">F7  (Build)</text>
+<text x="530" y="130" font-family="ui-monospace, monospace" font-size="11" fill="#3f3a33">preprocess → compile → link</text>
+
+<path d="M 133 144 L 133 176" fill="none" stroke="#083845" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M 377 144 L 377 176" fill="none" stroke="#083845" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M 684 144 L 684 176" fill="none" stroke="#083845" stroke-width="1.6" marker-end="url(#arr)"/>
+
+<rect x="28" y="180" width="210" height="54" rx="6" fill="#ffffff" stroke="#d5cdbf"/>
+<text x="42" y="203" font-family="ui-monospace, monospace" font-size="13" fill="#083845">file.obj</text>
+<text x="42" y="222" font-family="ui-monospace, monospace" font-size="11" fill="#3f3a33">no linker run yet</text>
+
+<rect x="272" y="180" width="210" height="54" rx="6" fill="#ffffff" stroke="#d5cdbf"/>
+<text x="286" y="203" font-family="ui-monospace, monospace" font-size="13" fill="#083845">file.i</text>
+<text x="286" y="222" font-family="ui-monospace, monospace" font-size="11" fill="#3f3a33">headers &amp; macros expanded</text>
+
+<rect x="516" y="180" width="336" height="54" rx="6" fill="#ffffff" stroke="#d5cdbf"/>
+<text x="530" y="203" font-family="ui-monospace, monospace" font-size="13" fill="#083845">app.exe  +  app.pdb</text>
+<text x="530" y="222" font-family="ui-monospace, monospace" font-size="11" fill="#3f3a33">unresolved symbols appear only here</text>
+
+<!-- macro sources -->
+<text x="28" y="274" font-family="Palatino, Georgia, serif" font-size="14">Where preprocessor macros come from</text>
+<rect x="28" y="286" width="824" height="58" rx="4" fill="#efeae0" stroke="#d5cdbf"/>
+<text x="42" y="308" font-family="ui-monospace, monospace" font-size="11" fill="#083845">/D "IS_DEBUG"        /D "_DEBUG"        /D "_CONSOLE"        /D "_MBCS"</text>
+<text x="42" y="329" font-family="ui-monospace, monospace" font-size="11" fill="#3f3a33">Preprocessor definitions field = command-line /D flags per configuration (Win32 Debug / Release / PreDebug).</text>
+
+<!-- PDB warning -->
+<rect x="28" y="356" width="824" height="58" rx="4" fill="#ffffff" stroke="#d5cdbf"/>
+<text x="42" y="378" font-family="ui-monospace, monospace" font-size="11" fill="#083845">_DEBUG  →  assert active        NDEBUG  →  assert compiled out</text>
+<text x="42" y="399" font-family="ui-monospace, monospace" font-size="11" fill="#3f3a33">Debug exe embeds the absolute PDB path (e.g. D:\myproject\...\main.c): strip or avoid it before distribution.</text>
+</svg>
